@@ -60,9 +60,9 @@ cl /nologo /W4 /WX /std:c11 /TC /DTASKS_HOST_TEST /I ../../BSP /I ../../Tasks /I
 if errorlevel 1 exit /b 1
 build\test_communication_task.exe
 if errorlevel 1 exit /b 1
-cl /nologo /W4 /WX /std:c11 /TC /DBSP_UART_HOST_TEST /I ../Integration/uart_stub /I ../../BSP ../../BSP/bsp_uart.c ../Integration/test_uart_dma.c /Fe:build/test_uart_dma.exe /Fo:build/
+cl /nologo /W4 /WX /std:c11 /TC /I ../Integration/usb_stub /I ../../BSP /I ../../USB_DEVICE/App /I ../../Middlewares/ST/STM32_USB_Device_Library/Core/Inc /I ../../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc ../../BSP/bsp_usb_cdc.c ../../USB_DEVICE/App/usbd_cdc_if.c ../../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ../Integration/usb_stub/usb_mock.c ../Integration/test_usb_cdc.c /Fe:build/test_usb_cdc.exe /Fo:build/
 if errorlevel 1 exit /b 1
-build\test_uart_dma.exe
+build\test_usb_cdc.exe
 if errorlevel 1 exit /b 1
 cl /nologo /W4 /WX /std:c11 /TC /DTASKS_HOST_TEST /I ../../Tasks /I ../../BSP /I ../../Application /I ../../Controller /I ../../Algorithm /I ../../Platform /I ../../Config /I ../../Communication ../../Application/robot.c ../../Application/state_machine.c ../../Application/safety.c ../../Application/homing.c ../../Application/gripper.c ../../Controller/joint_controller.c ../../Controller/trajectory_controller.c ../../Algorithm/interpolation.c ../../Algorithm/pid.c ../../Algorithm/kalman.c ../../Platform/Simulation/platform_sim.c ../../Communication/protocol.c ../../Communication/telemetry.c ../../Tasks/shared_data.c ../../Tasks/communication_task.c ../../Communication/crc.c ../../Communication/frame.c ../../Communication/parser.c ../../Communication/command.c ../Integration/test_communication_robot.c /Fe:build/test_communication_robot.exe /Fo:build/
 if errorlevel 1 exit /b 1
@@ -71,5 +71,9 @@ if errorlevel 1 exit /b 1
 cl /nologo /W4 /WX /std:c11 /TC /DTASKS_HOST_TEST /I ../../BSP /I ../../Tasks /I ../../Application /I ../../Controller /I ../../Algorithm /I ../../Platform /I ../../Communication /I ../../Config ../../Tasks/shared_data.c ../../Tasks/communication_task.c ../../Communication/protocol.c ../../Communication/crc.c ../../Communication/frame.c ../../Communication/parser.c ../../Communication/command.c ../../Communication/telemetry.c ../../Tasks/robot_task.c ../../Tasks/telemetry_task.c ../Integration/test_task_pipeline.c /Fe:build/test_task_pipeline.exe /Fo:build/
 if errorlevel 1 exit /b 1
 build\test_task_pipeline.exe
+if errorlevel 1 exit /b 1
+cl /nologo /W4 /WX /std:c11 /TC /DTASKS_HOST_TEST /DTASKS_USB_RUNTIME_TEST /I ../Integration/usb_stub /I ../../BSP /I ../../Tasks /I ../../Application /I ../../Controller /I ../../Algorithm /I ../../Platform /I ../../Communication /I ../../Config /I ../../USB_DEVICE/App /I ../../Middlewares/ST/STM32_USB_Device_Library/Core/Inc /I ../../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc ../../BSP/bsp_usb_cdc.c ../../USB_DEVICE/App/usbd_cdc_if.c ../../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ../Integration/usb_stub/usb_mock.c ../Integration/test_usb_task.c ../../Tasks/shared_data.c ../../Tasks/communication_task.c ../../Communication/protocol.c ../../Communication/crc.c ../../Communication/frame.c ../../Communication/parser.c ../../Communication/command.c ../../Communication/telemetry.c ../../Tasks/robot_task.c ../../Tasks/telemetry_task.c  /Fe:build/test_usb_task.exe /Fo:build/
+if errorlevel 1 exit /b 1
+build\test_usb_task.exe
 if errorlevel 1 exit /b 1
 exit /b 0

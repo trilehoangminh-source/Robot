@@ -2,7 +2,8 @@
 #define COMMUNICATION_CONFIG_H
 
 /* Custom Binary Protocol V1.0, unchanged from context section 5. */
-#define COMM_UART_BAUD 115200U
+/* CDC line coding only; USB FS bus runs at 12 Mbps. */
+#define COMM_USB_LINE_CODING_BAUD 115200U
 #define COMM_SOF_0 0xAAU
 #define COMM_SOF_1 0x55U
 #define COMM_PROTOCOL_VERSION 0x01U
@@ -10,7 +11,7 @@
 #define COMM_FRAME_OVERHEAD_BYTES 8U
 #define COMM_CRC16_POLYNOMIAL 0x1021U
 #define COMM_CRC16_INITIAL 0xFFFFU
-/* Design timing from context; not measured under target load. */
+/* Preserve baseline timing; USB CDC timing still needs hardware validation. */
 #define COMM_TIMING_VALIDATED 0U
 #define COMM_ACK_TIMEOUT_MS 100U
 #define COMM_HEARTBEAT_INTERVAL_MS 100U

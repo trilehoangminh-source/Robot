@@ -5,11 +5,11 @@
 
 /* CubeMX Firmware.ioc / generated main.c; pin-to-board wiring is unverified. */
 #define HW_MCU_STM32F407VET6 1U
-#define HW_HSE_HZ 8000000U
-#define HW_CORE_CLOCK_HZ 168000000U
-#define HW_APB1_TIMER_CLOCK_HZ 84000000U
-#define HW_APB2_TIMER_CLOCK_HZ 168000000U
-#define HW_JOINT_COUNT 3U
+#define HW_HSE_HZ 8000000U /* thạch anh HSE  */
+#define HW_CORE_CLOCK_HZ 168000000U /* CPU Clock */
+#define HW_APB1_TIMER_CLOCK_HZ 84000000U /* APB1 Timer Clock */
+#define HW_APB2_TIMER_CLOCK_HZ 168000000U /* APB2 Timer Clock */
+#define HW_JOINT_COUNT 3U /* Số khớp robot */
 
 typedef struct {
     char port;
@@ -28,7 +28,6 @@ typedef struct {
     hw_pin_t pwm_b;
     hw_pin_t limit;
 } hw_joint_io_t;
-
 /* J1: TIM2 PA5/PA1, TIM1 CH1/CH2 PE9/PE11, PE2.
  * J2: TIM3 PC6/PC7, TIM1 CH3/CH4 PE13/PE14, PE3.
  * J3: TIM4 PD12/PD13, TIM12 CH1/CH2 PB14/PB15, PE4. */
@@ -57,18 +56,12 @@ static const hw_joint_io_t HW_JOINT_IO[HW_JOINT_COUNT] = {
 #define HW_CONTROL_PERIOD 999U
 #define HW_HAL_TICK_TIMER 7U
 
-#define HW_UART_INSTANCE 1U
-#define HW_UART_TX_PORT 'A'
-#define HW_UART_TX_PIN 9U
-#define HW_UART_RX_PORT 'A'
-#define HW_UART_RX_PIN 10U
-#define HW_UART_BAUD 115200U
-#define HW_UART_RX_DMA_CONTROLLER 2U
-#define HW_UART_RX_DMA_STREAM 2U
-#define HW_UART_RX_DMA_CHANNEL 4U
-#define HW_UART_TX_DMA_CONTROLLER 2U
-#define HW_UART_TX_DMA_STREAM 7U
-#define HW_UART_TX_DMA_CHANNEL 4U
+#define HW_USB_CLOCK_HZ 48000000U
+#define HW_USB_DM_PORT 'A'
+#define HW_USB_DM_PIN 11U
+#define HW_USB_DP_PORT 'A'
+#define HW_USB_DP_PIN 12U
+#define HW_USB_VBUS_SENSING_ENABLED 0U
 #define HW_FREERTOS_HEAP_BYTES 32768U
 #define HW_FREERTOS_TICK_HZ 1000U
 #define HW_FREERTOS_TASK_STACK_WORDS 512U
@@ -78,8 +71,7 @@ static const hw_joint_io_t HW_JOINT_IO[HW_JOINT_COUNT] = {
 #define HW_TELEMETRY_TASK_CMSIS_PRIORITY 16U
 #define HW_FREERTOS_MAX_SYSCALL_IRQ_PRIORITY 5U
 #define HW_CONTROL_IRQ_PRIORITY 5U
-#define HW_UART_IRQ_PRIORITY 6U
-#define HW_UART_DMA_IRQ_PRIORITY 6U
+#define HW_USB_IRQ_PRIORITY 6U
 #define HW_HAL_TICK_IRQ_PRIORITY 15U
 #define HW_PENDSV_IRQ_PRIORITY 15U
 #define HW_SYSTICK_IRQ_PRIORITY 15U
