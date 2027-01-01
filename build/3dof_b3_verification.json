@@ -1,0 +1,50 @@
+{
+  "builds": {
+    "Robot3DOF_Bench": {
+      "log": "build\\build_3dof_b3.log",
+      "program_size": "Program Size: Code=85520 RO-data=664 RW-data=16 ZI-data=83736",
+      "errors_warnings": "0 Error(s), 0 Warning(s)."
+    },
+    "Firmware": {
+      "log": "build\\build_prod_b3.log",
+      "program_size": "Program Size: Code=50334 RO-data=654 RW-data=16 ZI-data=44976",
+      "errors_warnings": "0 Error(s), 0 Warning(s)."
+    },
+    "J1_Bench": {
+      "log": "build\\build_j1_b3.log",
+      "program_size": "Program Size: Code=86756 RO-data=696 RW-data=16 ZI-data=103064",
+      "errors_warnings": "0 Error(s), 0 Warning(s)."
+    }
+  },
+  "hex_sha256": {
+    "Firmware.hex": "9208F5F22F97B4B155A472C91D9FAF302C736A2E78A01A9157284CF61E02D70B",
+    "J1_Bench.hex": "4795F31B754CC35B0BFECE60B41C03DEDBD98F7689DE6E17168CF8D65A11F58F",
+    "Robot3DOF_Bench.hex": "8060CB7A19B8439F9700CE4D212E2860FA9C37C6A2D29E7EA575C5104D1C5424"
+  },
+  "total_ram_bytes": 83752,
+  "rw_iram1": {
+    "size_bytes": 83752,
+    "max_bytes": 114688
+  },
+  "rw_iram2": {
+    "size_bytes": 0,
+    "max_bytes": 16384
+  },
+  "symbols": {
+    "rx_dma": {
+      "addr": "0x2000b480",
+      "size": 256
+    },
+    "tx_dma": {
+      "addr": "0x2000b92c",
+      "size": 256
+    },
+    "coord": {
+      "addr": "0x20001098",
+      "size": 37440
+    }
+  },
+  "control_task_stack_max_depth": "1632 + Unknown Stack Size",
+  "protected_files_checked": 70,
+  "protected_mismatches": []
+}

@@ -1,0 +1,8 @@
+{
+  "complete": true,
+  "aborted": false,
+  "pwm": 0.1,
+  "step_ms": 2000,
+  "cpr": 7445,
+  "encoder_sign": -1
+}

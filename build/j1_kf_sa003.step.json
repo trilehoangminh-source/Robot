@@ -1,0 +1,20 @@
+{
+  "complete": true,
+  "outcome": "completed",
+  "phase": "trace",
+  "error": null,
+  "motor_complete": true,
+  "trace_requested": true,
+  "trace_complete": true,
+  "aborted": false,
+  "cleanup_error": null,
+  "pwm": 0.15,
+  "step_ms": 2000,
+  "cpr": 7445,
+  "encoder_sign": -1,
+  "kalman": true,
+  "kalman_sa": 0.03,
+  "kalman_r": 5.93538762e-08,
+  "kalman_trace": true,
+  "serial_closed": true
+}

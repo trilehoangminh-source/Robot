@@ -16,7 +16,12 @@ assert tree.find('.//pCCUsed').text == '6240000::V6.24::ARMCLANG'
 assert tree.find('.//uAC6').text == '1'
 for n in ('port.c', 'portmacro.h'):
     assert (fw / 'Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F' / n).is_file(), 'Restore AC6 port from version control'
-for n in tree.findall('.//Cads/VariousControls/IncludePath'):
+target_includes = tree.findall('.//TargetArmAds/Cads/VariousControls/IncludePath')
+assert target_includes, 'Missing target compiler include configuration'
+# Empty per-file IncludePath elements emitted by Keil inherit target settings.
+# Validate target defaults, rather than treating inherited file options as targets.
+for n in target_includes:
+    assert n.text, 'Missing target include paths'
     for part in ('../BSP','../Tasks','../USB_DEVICE/App','../USB_DEVICE/Target',
                  '../Middlewares/ST/STM32_USB_Device_Library/Core/Inc',
                  '../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc',

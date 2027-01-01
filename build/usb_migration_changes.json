@@ -1,0 +1,43 @@
+{
+  "changed": [
+    ".vscode/c_cpp_properties.json",
+    ".vscode/tasks.json",
+    "Firmware/Config/communication_config.h",
+    "Firmware/Config/hardware_config.h",
+    "Firmware/Core/Src/main.c",
+    "Firmware/MDK-ARM/Firmware.uvprojx",
+    "Firmware/Tasks/communication_task.c",
+    "Firmware/Tasks/communication_task.h",
+    "Firmware/Tests/Integration/test_task_pipeline.c",
+    "Firmware/Tests/Unit/run_tests.cmd",
+    "Firmware/Tests/Unit/test_communication_task.c",
+    "Firmware/Tests/Unit/test_platform_sim.c",
+    "Firmware/USB_DEVICE/App/usbd_cdc_if.c",
+    "Firmware/USB_DEVICE/Target/usbd_conf.c",
+    "README.md"
+  ],
+  "new": [
+    "Firmware/BSP/bsp_usb_cdc.c",
+    "Firmware/BSP/bsp_usb_cdc.h",
+    "Firmware/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/port.c",
+    "Firmware/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h",
+    "Firmware/Tests/HostTools/usb_cdc_ping.py",
+    "Firmware/Tests/Integration/test_usb_cdc.c",
+    "Firmware/Tests/Integration/test_usb_task.c",
+    "Firmware/Tests/Integration/usb_stub/FreeRTOS.h",
+    "Firmware/Tests/Integration/usb_stub/main.h",
+    "Firmware/Tests/Integration/usb_stub/stm32f4xx.h",
+    "Firmware/Tests/Integration/usb_stub/stm32f4xx_hal.h",
+    "Firmware/Tests/Integration/usb_stub/task.h",
+    "Firmware/Tests/Integration/usb_stub/usb_mock.c",
+    "Firmware/Tests/Integration/usb_stub/usb_mock.h",
+    "Firmware/Tests/Integration/usb_stub/usbd_conf.h",
+    "Firmware/Tools/check_usb_project.py"
+  ],
+  "deleted": [
+    "Firmware/BSP/bsp_uart.c",
+    "Firmware/BSP/bsp_uart.h",
+    "Firmware/Tests/Integration/test_uart_dma.c",
+    "Firmware/Tests/Integration/uart_stub/main.h"
+  ]
+}

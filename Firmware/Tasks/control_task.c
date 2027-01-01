@@ -1,3 +1,7 @@
+#include "../HardwareTests/J1/j1_smoke.h"
+#if defined(ROBOT_3DOF_BENCH_ENABLED) && ROBOT_3DOF_BENCH_ENABLED
+#include "../HardwareTests/Robot3DOF/robot3dof_bench_runtime.h"
+#endif
 #include "control_task.h"
 bool control_task_deadline(uint32_t n,uint32_t elapsed,uint32_t period){return !period||n!=1U||elapsed>=period;}
 #ifndef TASKS_HOST_TEST
@@ -19,6 +23,11 @@ static void timer_release(void *ctx){BaseType_t wake=pdFALSE;(void)ctx;
  release_cycle=DWT->CYCCNT;vTaskNotifyGiveFromISR(control_handle,&wake);portYIELD_FROM_ISR(wake);
 }
 void control_task_run(void *argument){static shared_snapshot_t snapshot;uint32_t period,last=0;bool first=true;(void)argument;task_started=true;
+ #if J1_BENCH_ENABLED
+ j1_bench_run();return;
+#elif defined(ROBOT_3DOF_BENCH_ENABLED) && ROBOT_3DOF_BENCH_ENABLED
+ robot3dof_bench_run();return;
+#endif
  snapshot.startup_blocked=true;shared_snapshot_publish(&snapshot);
  if(!owner||!inputs){vTaskSuspend(NULL);for(;;)vTaskSuspend(NULL);}
  control_handle=xTaskGetCurrentTaskHandle();

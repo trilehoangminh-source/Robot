@@ -41,11 +41,7 @@
                 "${workspaceFolder}/Firmware/Application",
                 "${workspaceFolder}/Firmware/Tasks",
                 "${workspaceFolder}/Firmware/MDK-ARM/RTE/_Firmware",
-                "D:/keilc/arm/pack/ARM/CMSIS/6.3.0/CMSIS/Core/Include",
-                "${workspaceFolder}/Firmware/USB_DEVICE/App",
-                "${workspaceFolder}/Firmware/USB_DEVICE/Target",
-                "${workspaceFolder}/Firmware/Middlewares/ST/STM32_USB_Device_Library/Core/Inc",
-                "${workspaceFolder}/Firmware/Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc"
+                "D:/keilc/arm/pack/ARM/CMSIS/6.3.0/CMSIS/Core/Include"
             ],
             "browse": {
                 "limitSymbolsToIncludedHeaders": true,
@@ -72,11 +68,7 @@
                     "${workspaceFolder}/Firmware/Application/*",
                     "${workspaceFolder}/Firmware/Tasks/*",
                     "${workspaceFolder}/Firmware/MDK-ARM/RTE/_Firmware/*",
-                    "D:/keilc/arm/pack/ARM/CMSIS/6.3.0/CMSIS/Core/Include/*",
-                    "${workspaceFolder}/Firmware/USB_DEVICE/App/*",
-                    "${workspaceFolder}/Firmware/USB_DEVICE/Target/*",
-                    "${workspaceFolder}/Firmware/Middlewares/ST/STM32_USB_Device_Library/Core/Inc/*",
-                    "${workspaceFolder}/Firmware/Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc/*"
+                    "D:/keilc/arm/pack/ARM/CMSIS/6.3.0/CMSIS/Core/Include/*"
                 ]
             }
         }

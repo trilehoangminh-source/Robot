@@ -1,0 +1,8 @@
+{
+  "production_hex_sha256": "9208F5F22F97B4B155A472C91D9FAF302C736A2E78A01A9157284CF61E02D70B",
+  "production_hex_identical": true,
+  "j1_bench_hex_sha256": "4795F31B754CC35B0BFECE60B41C03DEDBD98F7689DE6E17168CF8D65A11F58F",
+  "j1_bench_hex_identical": true,
+  "robot3dof_bench_hex_sha256": "162EFC9A915643C9285EC1ACCBFA77496530BCB9B6046050BAF2EEB776466E48",
+  "hardware_validated": false
+}

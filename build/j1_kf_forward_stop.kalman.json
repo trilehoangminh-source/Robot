@@ -1,0 +1,80 @@
+{
+  "hardware_accuracy_validated": false,
+  "reference_warning": "Encoder windows share the same encoder; nominal K/tau are not independent truth.",
+  "session_complete": true,
+  "nominal_K": 6.741397,
+  "nominal_tau_s": 0.07293653,
+  "online": {
+    "samples": 1188,
+    "period_ms": 20,
+    "missing_snapshot_intervals": 0,
+    "missed_control_ticks": 0,
+    "estimator_invalid_count": 0,
+    "max_estimator_cycles": 9261,
+    "max_estimator_us_at_168MHz": 55.125
+  },
+  "trace": {
+    "trace_valid": true,
+    "samples": 1000,
+    "actual_1ms_intervals": true,
+    "index_errors": 0,
+    "missing_intervals": 0,
+    "metadata": {
+      "complete": true,
+      "received": 1000,
+      "phase": "verified",
+      "error": null,
+      "total_timeout_s": 60.0,
+      "progress_timeout_s": 2.0,
+      "samples": 1000,
+      "capacity": 1000,
+      "truncated": 1,
+      "window": 3,
+      "missed_ticks": 0,
+      "invalid_count": 0,
+      "max_estimator_cycles": 8197,
+      "sa": 0.10000000149011612,
+      "r": 5.935387648037249e-08,
+      "requested_index": 999,
+      "verified_rows": 1000,
+      "verification": "Frame CRC and SEQ, payload size, indices and saved CSV row count",
+      "elapsed_s": 20.046000000000276
+    },
+    "invalid_samples": 0,
+    "initializing_samples": 0,
+    "steady": {
+      "raw_1ms": null,
+      "kalman": null,
+      "window10ms": null,
+      "window20ms": null
+    },
+    "rmse_vs_10ms_same_encoder": 0.011343244786419683,
+    "delay_vs_10ms_window_s": 0.0010000000000000425,
+    "delay_caveat": "Positive means Kalman lags window reference; window itself has averaging delay; +/-50 ms search."
+  },
+  "steady_online": {
+    "kalman": {
+      "n": 25,
+      "mean": 1.0244219589233399,
+      "std": 0.00991970759562042,
+      "peak_to_peak": 0.036641836166381836
+    },
+    "raw_telemetry_intervals": {
+      "n": 25,
+      "mean": 1.0262395343895738,
+      "std": 0.019684057097414647,
+      "peak_to_peak": 0.04219734927588714
+    }
+  },
+  "position_residual_rad": {
+    "n": 1180,
+    "mean": 8.93537515490237e-07,
+    "std": 6.124839433435779e-05,
+    "peak_to_peak": 0.0008980017155408859
+  },
+  "rmse_omega_vs_20ms_same_encoder": 0.006056428514895838,
+  "stop_transient": {
+    "threshold_rad_s": 0.051221097946167,
+    "time_below_threshold_s": 0.1200000000000001
+  }
+}

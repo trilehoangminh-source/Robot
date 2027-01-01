@@ -1,0 +1,13 @@
+{
+  "samples": 1000,
+  "capacity": 1000,
+  "truncated": 1,
+  "window": 1,
+  "missed_ticks": 0,
+  "invalid_count": 0,
+  "max_estimator_cycles": 8212,
+  "sa": 0.10000000149011612,
+  "r": 5.935387648037249e-08,
+  "complete": false,
+  "received": 96
+}

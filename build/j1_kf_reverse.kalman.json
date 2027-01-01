@@ -1,0 +1,70 @@
+{
+  "hardware_accuracy_validated": false,
+  "reference_warning": "Encoder windows share the same encoder; nominal K/tau are not independent truth.",
+  "session_complete": true,
+  "nominal_K": 6.741397,
+  "nominal_tau_s": 0.07293653,
+  "online": {
+    "samples": 283,
+    "period_ms": 20,
+    "missing_snapshot_intervals": 0,
+    "missed_control_ticks": 0,
+    "estimator_invalid_count": 0,
+    "max_estimator_cycles": 9144,
+    "max_estimator_us_at_168MHz": 54.42857142857143
+  },
+  "trace": {
+    "trace_valid": false,
+    "samples": 96,
+    "actual_1ms_intervals": true,
+    "index_errors": 0,
+    "missing_intervals": 0,
+    "metadata": {
+      "samples": 1000,
+      "capacity": 1000,
+      "truncated": 1,
+      "window": 1,
+      "missed_ticks": 0,
+      "invalid_count": 0,
+      "max_estimator_cycles": 8212,
+      "sa": 0.10000000149011612,
+      "r": 5.935387648037249e-08,
+      "complete": false,
+      "received": 96
+    },
+    "invalid_samples": 0,
+    "initializing_samples": 96,
+    "steady": {
+      "raw_1ms": null,
+      "kalman": null,
+      "window10ms": null,
+      "window20ms": null
+    },
+    "rmse_vs_10ms_same_encoder": null
+  },
+  "steady_online": {
+    "kalman": {
+      "n": 25,
+      "mean": -1.007527232170105,
+      "std": 0.0110079739372821,
+      "peak_to_peak": 0.046894729137420654
+    },
+    "raw_telemetry_intervals": {
+      "n": 25,
+      "mean": -1.009360594679219,
+      "std": 0.016537915875827924,
+      "peak_to_peak": 0.08439469855177417
+    }
+  },
+  "position_residual_rad": {
+    "n": 275,
+    "mean": 3.1029424545439807e-06,
+    "std": 0.00014368926356367475,
+    "peak_to_peak": 0.0009098052978515625
+  },
+  "rmse_omega_vs_20ms_same_encoder": 0.012278102239052947,
+  "stop_transient": {
+    "threshold_rad_s": 0.050376361608505255,
+    "time_below_threshold_s": 0.1200000000000001
+  }
+}

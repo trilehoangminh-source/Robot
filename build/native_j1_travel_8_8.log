@@ -1,0 +1,44 @@
+j1_smoke.c
+bsp_encoder.c
+test_j1_smoke.c
+Generating Code...
+j1_smoke: PASS (timing, wrap, STOP all states, no auto-start/restart, heartbeat/link, timeout, encoder, path, driver)
+j1_smoke.c
+j1_bench_runtime.c
+bsp_encoder.c
+mdd3a.c
+motor.c
+shared_data.c
+communication_task.c
+protocol.c
+crc.c
+frame.c
+parser.c
+command.c
+telemetry.c
+test_j1_runtime.c
+Generating Code...
+j1_runtime scenario 0: PASS; J1 enables=1, no J2/J3/servo activation
+j1_runtime scenario 1: PASS; J1 enables=0, no J2/J3/servo activation
+j1_runtime scenario 2: PASS; J1 enables=1, no J2/J3/servo activation
+j1_runtime scenario 3: PASS; J1 enables=1, no J2/J3/servo activation
+j1_runtime scenario 4: PASS; J1 enables=1, no J2/J3/servo activation
+j1_runtime scenario 5: PASS; J1 enables=1, no J2/J3/servo activation
+j1_runtime scenario 6: PASS; J1 enables=1, no J2/J3/servo activation
+j1_runtime scenario 7: PASS; J1 enables=1, no J2/J3/servo activation
+j1_runtime scenario 8: PASS; J1 enables=0, no J2/J3/servo activation
+j1_runtime scenario 9: PASS; J1 enables=0, no J2/J3/servo activation
+j1_runtime scenario 10: PASS; J1 enables=0, no J2/J3/servo activation
+j1_runtime scenario 11: PASS; J1 enables=1, no J2/J3/servo activation
+j1_runtime scenario 12: PASS; J1 enables=1, no J2/J3/servo activation
+j1_runtime scenario 13: PASS; J1 enables=1, no J2/J3/servo activation
+j1_runtime scenario 14: PASS; J1 enables=1, no J2/J3/servo activation
+j1_runtime scenario 15: PASS; J1 enables=1, no J2/J3/servo activation
+j1_runtime scenario 16: PASS; J1 enables=0, no J2/J3/servo activation
+j1_runtime scenario 17: PASS; J1 enables=1, no J2/J3/servo activation
+j1_runtime scenario 18: PASS; J1 enables=0, no J2/J3/servo activation
+j1_runtime scenario 19: PASS; J1 enables=0, no J2/J3/servo activation
+j1_runtime scenario 20: PASS; J1 enables=0, no J2/J3/servo activation
+j1_runtime scenario 21: PASS; J1 enables=0, no J2/J3/servo activation
+j1_runtime scenario 22: PASS; J1 enables=0, no J2/J3/servo activation
+j1_runtime scenario 23: PASS; J1 enables=0, no J2/J3/servo activation

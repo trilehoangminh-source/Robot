@@ -20,11 +20,11 @@
             "problemMatcher": []
         },
         {
-            "label": "Audit USB project",
+            "label": "Audit UART project",
             "type": "process",
             "command": "python",
             "args": [
-                "${workspaceFolder}/Firmware/Tools/check_usb_project.py"
+                "${workspaceFolder}/Firmware/Tools/check_uart_project.py"
             ],
             "problemMatcher": []
         },

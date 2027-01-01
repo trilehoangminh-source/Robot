@@ -1,0 +1,103 @@
+{
+  "session_complete": true,
+  "serial_closed": true,
+  "controller": {
+    "target_omega": -0.6000000238418579,
+    "kp": 0.13524000346660614,
+    "ki": 1.8542100191116333,
+    "accel_limit": 2.0,
+    "pwm_limit": 0.15000000596046448,
+    "hold_ms": 2000,
+    "travel_limit": 25000,
+    "position_limit": 25000,
+    "trace_window": 1
+  },
+  "hardware_accuracy_validated": false,
+  "reference_warning": "Kalman feedback and encoder references are not independent speed ground truth.",
+  "moving_definition": "States VEL_RAMP/VEL_HOLD/VEL_DECEL only; excludes baseline, coast, DONE and trace dump.",
+  "tracking_ramped_reference": {
+    "n": 130,
+    "rmse": 0.05683483995640013,
+    "mae": 0.03415301162749529
+  },
+  "tracking_final_target_hold_only": {
+    "n": 100,
+    "rmse": 0.022139810101571466,
+    "mae": 0.01282527893781662
+  },
+  "steady_error_rad_s": -0.0008590955000657302,
+  "steady_error_percent": -0.14318257765472392,
+  "steady_error_absolute_percent": 0.14318257765472392,
+  "steady_error_convention": "target - mean omega_hat, last 500 ms of observed HOLD; no steady metric for HOLD shorter than 500 ms",
+  "steady_velocity": {
+    "n": 26,
+    "mean": -0.5991409283417922,
+    "std": 0.010428225676921993,
+    "peak_to_peak": 0.034140706062316895
+  },
+  "overshoot_percent": 3.5375851973857397,
+  "settling_after_ramp_reaches_target_s": 0.17999999999999994,
+  "settling_band_rad_s": 0.030000001192092896,
+  "settling_convention": "First HOLD point with >=300ms remaining and all subsequent HOLD estimates within band; not ideal-step settling time.",
+  "pwm_moving": {
+    "n": 130,
+    "mean": -0.07279814630388641,
+    "std": 0.019738142836058625,
+    "peak_to_peak": 0.08393544750288129
+  },
+  "maximum_absolute_pwm": 0.08715548366308212,
+  "saturation_ratio_moving": 0.0,
+  "anti_windup_ratio_moving": 0.0,
+  "actuator_inhibited_ratio_moving": 0.0,
+  "estimator_invalid_count": 0,
+  "missed_control_ticks": 0,
+  "host_pair_drops": 0,
+  "missing_snapshot_intervals": 0,
+  "timing": {
+    "max_estimator_cycles": 9236,
+    "max_pi_cycles": 1118,
+    "max_control_stage_cycles": 31260,
+    "clock_hz": 168000000,
+    "wcet_validated": false
+  },
+  "trace": {
+    "metadata": {
+      "complete": true,
+      "received": 1000,
+      "phase": "verified",
+      "error": null,
+      "total_timeout_s": 60.0,
+      "progress_timeout_s": 2.0,
+      "record_format": "velocity48",
+      "samples": 1000,
+      "capacity": 1000,
+      "truncated": 1,
+      "window": 1,
+      "missed_ticks": 0,
+      "invalid_count": 0,
+      "max_estimator_cycles": 8929,
+      "sa": 0.10000000149011612,
+      "r": 5.935387648037249e-08,
+      "requested_index": 999,
+      "verified_rows": 1000,
+      "verification": "Frame CRC and SEQ, payload size, indices and saved CSV row count",
+      "elapsed_s": 39.875
+    },
+    "samples": 1000,
+    "complete": true,
+    "trace_valid": true,
+    "interval_discontinuities": 0,
+    "reference_tracking": {
+      "n": 350,
+      "rmse": 0.11527970051999926,
+      "mae": 0.10999198849246437
+    },
+    "reconstruction": "P=Kp*(ref-omega_hat) when PI_VALID; unsaturated=P+stored post-anti-windup I; flags identify inhibition."
+  },
+  "data_valid_for_tracking_metrics": true,
+  "stop_transient": {
+    "deceleration_to_done_s": 1.2999999999999998,
+    "pwm_off_to_done_s": 1.0,
+    "omega_at_pwm_off": -0.10928567498922348
+  }
+}

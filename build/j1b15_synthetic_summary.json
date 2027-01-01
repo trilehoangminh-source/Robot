@@ -1,0 +1,30 @@
+{
+  "synthetic_only": true,
+  "profile": {
+    "target_magnitude": 0.5,
+    "cruise": 0.4,
+    "profile_acceleration": 1.5,
+    "jerk": 40,
+    "position_kp": 3,
+    "velocity_kp": 0.18032,
+    "velocity_ki": 2.47229
+  },
+  "summary": {
+    "PI": {
+      "runs": 14,
+      "DONE": 0,
+      "faults": {
+        "16": 12,
+        "6": 2
+      }
+    },
+    "PI_plus_FF_guarded": {
+      "runs": 14,
+      "DONE": 12,
+      "faults": {
+        "16": 2
+      }
+    }
+  },
+  "partial_metric_policy": "PI deadzone0.1 stops during startup; its RMSE is not compared to full-profile FF RMSE."
+}

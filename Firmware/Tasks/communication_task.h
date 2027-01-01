@@ -2,12 +2,12 @@
 #define ROBOT_COMMUNICATION_TASK_H
 #include "parser.h"
 #include "shared_data.h"
-#include "bsp_usb_cdc.h"
+#include "bsp_uart.h"
 #define COMM_TX_HIGH_CAPACITY 8U
 #define COMM_TX_LOW_CAPACITY 2U
 #define COMM_RX_BUDGET 256U
 /* Single task owner. write copies into BSP static storage; abort returns BUSY while
- * USB owns TX storage. No heap or USB waits in Control Task. */
+ * DMA owns TX storage. No heap or UART waits in Control Task. */
 typedef struct {
  bsp_status_t (*write)(const uint8_t *,uint16_t);
  bsp_status_t (*abort)(void);
@@ -24,9 +24,9 @@ bool communication_initialize(communication_task_t *task,const communication_io_
 bool communication_feed(communication_task_t *task,const uint8_t *data,size_t size,uint32_t now);
 void communication_poll(communication_task_t *task,uint32_t now,bool tx_busy,bool transport_error,bool overflow);
 bool communication_transmit(communication_task_t *task,const frame_t *frame);
-#if !defined(TASKS_HOST_TEST) || defined(TASKS_USB_RUNTIME_TEST)
-bool communication_usb_initialize(communication_task_t *task);
-void communication_usb_step(communication_task_t *task);
+#if !defined(TASKS_HOST_TEST) || defined(TASKS_UART_RUNTIME_TEST)
+bool communication_uart_initialize(communication_task_t *task);
+void communication_uart_step(communication_task_t *task);
 #endif
 void communication_task_run(void *argument);
 #endif

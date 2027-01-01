@@ -1,5 +1,6 @@
 # Keil MDK-ARM build output and per-user state
 /Firmware/MDK-ARM/Firmware/
+/Firmware/MDK-ARM/J1_Bench/
 /Firmware/MDK-ARM/*.log
 *.uvoptx
 *.uvgui

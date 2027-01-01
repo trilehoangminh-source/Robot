@@ -1,0 +1,42 @@
+{
+  "valid": false,
+  "pwm_percent": 15.0,
+  "initial": {
+    "time_ms": 6471,
+    "raw": 0,
+    "delta": 0,
+    "accumulated": 0,
+    "requested": 0.0,
+    "applied": 0.0,
+    "state": 10,
+    "reason": 0,
+    "cycle": 0,
+    "driver_status": 0,
+    "path_counts": 0,
+    "travel_limit_counts": 25000,
+    "position_limit_counts": 25000,
+    "direction": 0,
+    "relative_position_counts": 0,
+    "cumulative_travel_counts": 0
+  },
+  "final": {
+    "time_ms": 30171,
+    "raw": 4294959874,
+    "delta": 0,
+    "accumulated": -7422,
+    "requested": 0.0,
+    "applied": 0.0,
+    "state": 14,
+    "reason": 0,
+    "cycle": 0,
+    "driver_status": 0,
+    "path_counts": 7422,
+    "travel_limit_counts": 25000,
+    "position_limit_counts": 25000,
+    "direction": 0,
+    "relative_position_counts": -7422,
+    "cumulative_travel_counts": 7422
+  },
+  "csv": "build\\j1_cal_forward.csv",
+  "applied_to_robot": false
+}

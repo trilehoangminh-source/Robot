@@ -1,0 +1,146 @@
+pid.c
+kalman.c
+interpolation.c
+test_algorithm.c
+Generating Code...
+Kalman velocity RMSE=0.074912 rad/s; encoder difference RMSE=8.168952 rad/s (9499 samples)
+algorithm: PASS
+bsp_pwm.c
+bsp_encoder.c
+bsp_timebase.c
+test_bsp_math.c
+Generating Code...
+bsp_math: PASS
+mdd3a.c
+motor.c
+encoder.c
+sg90.c
+limit_switch.c
+test_device.c
+Generating Code...
+device: PASS
+platform_sim.c
+test_platform_sim.c
+Generating Code...
+platform_sim: PASS
+joint_controller.c
+pid.c
+kalman.c
+test_joint_controller.c
+Generating Code...
+joint_controller: PASS
+protocol.c
+crc.c
+frame.c
+parser.c
+command.c
+telemetry.c
+test_communication.c
+Generating Code...
+communication: PASS; Python struct/crc golden vector matched
+state_machine.c
+test_state_machine.c
+Generating Code...
+state_machine: PASS
+safety.c
+test_safety.c
+Generating Code...
+safety: PASS
+homing.c
+platform_sim.c
+test_homing.c
+Generating Code...
+homing: PASS
+gripper.c
+platform_sim.c
+test_gripper.c
+Generating Code...
+gripper: PASS
+robot.c
+state_machine.c
+safety.c
+homing.c
+gripper.c
+joint_controller.c
+trajectory_controller.c
+interpolation.c
+pid.c
+kalman.c
+platform_sim.c
+protocol.c
+telemetry.c
+test_robot.c
+Generating Code...
+robot: PASS
+trajectory_controller.c
+interpolation.c
+test_trajectory_controller.c
+Generating Code...
+trajectory_controller: PASS
+shared_data.c
+control_task.c
+test_shared_data.c
+Generating Code...
+shared_data: PASS; snapshot=204 bytes, command rings=224 bytes, response rings=1048 bytes
+shared_data.c
+communication_task.c
+protocol.c
+crc.c
+frame.c
+parser.c
+command.c
+telemetry.c
+test_communication_task.c
+Generating Code...
+communication task: PASS; static engine=2392 bytes
+bsp_uart.c
+test_uart_dma.c
+Generating Code...
+BSP UART DMA: PASS (HT/TC/IDLE cursor, wrap, quarantine, ambiguous flags, TX ownership, async abort, HAL BUSY/errors)
+robot.c
+state_machine.c
+safety.c
+homing.c
+gripper.c
+joint_controller.c
+trajectory_controller.c
+interpolation.c
+pid.c
+kalman.c
+platform_sim.c
+protocol.c
+telemetry.c
+shared_data.c
+communication_task.c
+crc.c
+frame.c
+parser.c
+command.c
+test_communication_robot.c
+Generating Code...
+robot: PASS
+shared_data.c
+communication_task.c
+protocol.c
+crc.c
+frame.c
+parser.c
+command.c
+telemetry.c
+robot_task.c
+telemetry_task.c
+test_task_pipeline.c
+Generating Code...
+8.3 pipeline: PASS; robot=20 telemetry=32 snapshot=204 bytes
+bsp_uart.c
+test_uart_task.c
+shared_data.c
+communication_task.c
+protocol.c
+crc.c
+frame.c
+parser.c
+command.c
+telemetry.c
+Generating Code...
+UART communication runtime: PASS (startup race, split/coalesced frames, async abort/retry, CRC, timeout, overflow, STOP, heartbeat, task/ISR notify)

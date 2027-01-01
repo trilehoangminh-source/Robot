@@ -1,0 +1,50 @@
+{
+  "scope": "bench software only; no flash, COM, motor, commit, push or merge",
+  "protected_host_and_planner_unchanged": true,
+  "hardware_inputs_unchanged": true,
+  "production_hex_sha256": "9208f5f22f97b4b155a472c91d9faf302c736a2e78a01a9157284cf61e02d70b",
+  "bench_hex_sha256": "4795f31b754cc35b0bfece60b41c03dedbd98f7689de6e17168cf8d65a11f58f",
+  "logs": {
+    "j1b15_full_native.log": {
+      "sha256": "453557fcdf15613ca0b60326367a71a64f33b276f2a88064e61aaefdae66724b",
+      "pass_markers": 18,
+      "runtime_scenarios": 0,
+      "python_summary": []
+    },
+    "j1b15_native.log": {
+      "sha256": "be625885954a9a5c45efeeeaf30444a11dc367da33e57f5f75f34f0a95b905a3",
+      "pass_markers": 86,
+      "runtime_scenarios": 77,
+      "python_summary": []
+    },
+    "j1b15_python.log": {
+      "sha256": "f8b1b77c46186d80246bccd8aa7d3be9638ce06e9468ac6b6117f7e24d3519c6",
+      "pass_markers": 0,
+      "runtime_scenarios": 0,
+      "python_summary": [
+        "Ran 61 tests in 26.122s\r"
+      ]
+    }
+  },
+  "source_sha256": {
+    "Firmware\\HardwareTests\\J1\\j1_bench_runtime.c": "235f0fdae1830ade49742f4cd5f5cbbd95ffbd55cf5040b60b591a8cb016012c",
+    "Firmware\\HardwareTests\\J1\\j1_estimator.c": "a0d1fabe0c5413c9b6c309b0bb3e2ea41bf63b594e1ab48e1cfc1a03644292bb",
+    "Firmware\\HardwareTests\\J1\\j1_position.c": "bb2e559bef765a427d8e2af0822654465a8fef73d6d43f4b36a5efd876ddffdf",
+    "Firmware\\HardwareTests\\J1\\j1_quintic.c": "6aed53fffd9434ce70659849e1ace3ba55defb690390f29e20fd53e3986c5992",
+    "Firmware\\HardwareTests\\J1\\j1_scurve.c": "85f48f03f2b2a6e866e2ae24e0875366fb5d591946a598779816c4aa6c1bdf11",
+    "Firmware\\HardwareTests\\J1\\j1_smoke.c": "cd89586b251723516df82b5e1ccfbc23f72a9b17f6c42b75fb81dd8f3eaab5b2",
+    "Firmware\\HardwareTests\\J1\\j1_velocity.c": "c81bc86a1933438e36ad2a36464e512baf649a40e15521e89d9ea1787cd56009",
+    "Firmware\\HardwareTests\\J1\\j1_estimator.h": "ab12504fb6528530b742c12d4c25aba074a020e62a7aa47f0694a94196594645",
+    "Firmware\\HardwareTests\\J1\\j1_quintic.h": "27e9d51aa7e96511700a633517fe67f0c67a6cf1d74a505baaa42ad2e732c2fb",
+    "Firmware\\HardwareTests\\J1\\j1_scurve.h": "a7c68e000149c794d412b0d9ead129e2a21bda5dd1ecb2bbe2df7d6d0d2ff9f4",
+    "Firmware\\HardwareTests\\J1\\j1_smoke.h": "1509c3f81af4e3c39630442c22f6bb6599b44776c1aa351ce7ae59f5e021ff93",
+    "Firmware\\HardwareTests\\J1\\j1_velocity.h": "e1bef36219fd11ec278eb91a728abf991a27c7e6d01d631c4445398b314e2aef",
+    "Firmware\\Tests\\HostTools\\j1_feedforward.py": "540a7a2ffd8b72643c696ab5e43c47c4a3b64b6fe48523dbf50169bd239ad7eb",
+    "Firmware\\Tests\\HostTools\\j1_smoke.py": "ba4ed5dd15ea5e4d57f1b913bbd1b06554543a4082a382ad6f226123959ccd1e",
+    "Firmware\\Tests\\HostTools\\j1_sysid.py": "2a945867dcfa86d54ef3baef2d7fe7aa946abf90630fc9426cc1fdec64ce4575",
+    "Firmware\\Tests\\HostTools\\j1_scurve.py": "b770e71bf85bd04ef9dbc1e0fb89432e45428ce5d7dc52071c2cab139b5fd713",
+    "Firmware\\Tests\\HostTools\\j1_position.py": "b910c1a770fd148efb0a5483c507a68c21ded96808dcfa80d5cab1a5128af9bb",
+    "Firmware\\Tests\\HostTools\\j1_trajectory.py": "2f99e8a989d2b49accd9285443065f4196d9f94986b4c6dca19d737f03c4aef5",
+    "Firmware\\Tests\\HostTools\\test_j1_feedforward.py": "3e3cefb1becbe11f0fe6219c3da6fdbc97a6e5ddac57db6df564f9e6aef63244"
+  }
+}

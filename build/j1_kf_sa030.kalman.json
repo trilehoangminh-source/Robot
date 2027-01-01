@@ -1,0 +1,98 @@
+{
+  "hardware_accuracy_validated": false,
+  "reference_warning": "Encoder windows share the same encoder; nominal K/tau are not independent truth.",
+  "session_complete": true,
+  "nominal_K": 6.741397,
+  "nominal_tau_s": 0.07293653,
+  "online": {
+    "samples": 1187,
+    "period_ms": 20,
+    "missing_snapshot_intervals": 0,
+    "missed_control_ticks": 0,
+    "estimator_invalid_count": 0,
+    "max_estimator_cycles": 9158,
+    "max_estimator_us_at_168MHz": 54.51190476190476
+  },
+  "trace": {
+    "trace_valid": true,
+    "samples": 1000,
+    "actual_1ms_intervals": true,
+    "index_errors": 0,
+    "missing_intervals": 0,
+    "metadata": {
+      "complete": true,
+      "received": 1000,
+      "phase": "verified",
+      "error": null,
+      "total_timeout_s": 60.0,
+      "progress_timeout_s": 2.0,
+      "samples": 1000,
+      "capacity": 1000,
+      "truncated": 1,
+      "window": 2,
+      "missed_ticks": 0,
+      "invalid_count": 0,
+      "max_estimator_cycles": 8925,
+      "sa": 0.30000001192092896,
+      "r": 5.935387648037249e-08,
+      "requested_index": 999,
+      "verified_rows": 1000,
+      "verification": "Frame CRC and SEQ, payload size, indices and saved CSV row count",
+      "elapsed_s": 20.03100000000086
+    },
+    "invalid_samples": 0,
+    "initializing_samples": 0,
+    "steady": {
+      "raw_1ms": {
+        "n": 500,
+        "mean": 1.0279274283606092,
+        "std": 0.3484550713977335,
+        "peak_to_peak": 0.8439469855177415
+      },
+      "kalman": {
+        "n": 500,
+        "mean": 1.0289019881486892,
+        "std": 0.016343408479928566,
+        "peak_to_peak": 0.07955867052078247
+      },
+      "window10ms": {
+        "n": 500,
+        "mean": 1.028771375346127,
+        "std": 0.03310811661219859,
+        "peak_to_peak": 0.08439469855178627
+      },
+      "window20ms": {
+        "n": 500,
+        "mean": 1.0288557700446788,
+        "std": 0.020502701536938485,
+        "peak_to_peak": 0.042197349275892915
+      }
+    },
+    "rmse_vs_10ms_same_encoder": 0.031153925601159496
+  },
+  "steady_online": {
+    "kalman": {
+      "n": 25,
+      "mean": 1.0280974364280702,
+      "std": 0.015145615796273383,
+      "peak_to_peak": 0.0629454255104065
+    },
+    "raw_telemetry_intervals": {
+      "n": 25,
+      "mean": 1.0279274283606092,
+      "std": 0.020254727652425825,
+      "peak_to_peak": 0.04219734927588714
+    }
+  },
+  "position_residual_rad": {
+    "n": 1179,
+    "mean": 5.868896273256258e-07,
+    "std": 5.934278648211417e-05,
+    "peak_to_peak": 0.0006847446784377098
+  },
+  "rmse_omega_vs_20ms_same_encoder": 0.007641471871901626,
+  "stop_transient": {
+    "threshold_rad_s": 0.05140487182140351,
+    "time_below_threshold_s": 0.10000000000000009
+  }
+}
