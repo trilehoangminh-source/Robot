@@ -1,67 +1,91 @@
-# Động học robot RRR
+# Hệ trục, bảng DH và FK robot RRR
 
-![Hệ trục robot RRR](rrr_frames_reference.png)
+## DH Tables
 
-Cách vẽ hình và ký hiệu theo [AGENTS.md](../../AGENTS.md).
+Robot có d₁ = 160 mm, a₂ = 100 mm, a₃ = 156.5 mm, theo Standard DH (Rz·Tz·Tx·Rx).
 
-## Đặt hệ trục
-
-Dùng Standard DH: `A_i = Rz(θ_i) · Tz(d_i) · Tx(a_i) · Rx(α_i)`. Không dùng Modified DH. Mọi hệ đều là tam diện thuận.
-
-| Hệ | Gốc | Trục z | Trục x |
-|---|---|---|---|
-| 0 | Giao của trục khớp 1 với mặt bàn | Hướng lên, trùng trục khớp 1 | Hướng ra trước robot |
-| 1 | Giao của trục khớp 1 và trục vai | Trùng trục vai, hướng −y₀ khi θ₁ = 0 | Nằm ngang, theo hướng tay |
-| 2 | Trên trục khuỷu, trong mặt phẳng giữa của tay | Song song z₁ | Dọc khâu 2 |
-| 3 | Giao của trục bút (hoặc đầu kẹp) với đường tâm khâu 3 | Song song z₂ | Dọc khâu 3 |
-| T | Ngòi bút | Dọc thân bút, hướng ra khỏi ngòi, tức −y₃ | Song song x₃ |
-
-- Tư thế gốc θ = (0°, 0°, 0°): tay duỗi ngang theo +x₀.
-- Chiều dương theo quy tắc bàn tay phải quanh z. θ₂ > 0 và θ₃ > 0 nâng tay lên.
-- θ₃ đo so với phương của khâu 2, không đo so với phương ngang.
-- Dấu encoder và offset home xử lý ở firmware. Không đổi hệ trục để khớp dấu encoder.
-
-## Bảng DH
-
-Đo từ STL trong [`Hardware/CAD/stl/`](../CAD/stl/). Robot được in theo đúng các file này.
-
-| Khâu | θ | d (mm) | a (mm) | α |
+| Khâu i | θᵢ | dᵢ (mm) | aᵢ (mm) | αᵢ |
 |---|---|---|---|---|
 | 1 | θ₁ | 160 | 0 | +90° |
 | 2 | θ₂ | 0 | 100 | 0° |
 | 3 | θ₃ | 0 | 156.5 | 0° |
 
-- a₃ = 120 mm (trục khuỷu tới mặt bích) + 36.5 mm (mặt bích tới đầu kẹp). Phần 36.5 mm là tạm tính, phải đo lại theo vị trí trục bút sau khi gắn.
-- Bút vuông góc khâu 3, chĩa theo −y₃, cách O₃ một đoạn `h`. `h` chưa đo: để thành tham số, không tự điền số.
-- Độ lệch do bút nằm trong ma trận tool, không gộp vào bảng DH:
+a₃ gồm 120 mm từ trục khuỷu tới mặt bích + 36.5 mm tới đầu kẹp.
 
-```text
-T_3T = [ 1  0  0  0 ]
-       [ 0  0 -1 -h ]
-       [ 0  1  0  0 ]
-       [ 0  0  0  1 ]
+## Coordinates
+
+Tại θ = (0°, 0°, 0°), tay duỗi ngang theo +x₀.
+
+![Hệ trục DH gắn trên CAD và sơ đồ góc khớp trong mặt phẳng tay](rrr_frames_dh.png)
+
+Chiều dương theo quy tắc bàn tay phải.
+
+## Size from STL
+
+Các tâm trục lấy bằng cách fit đường tròn vào mặt trụ của từng lỗ.
+
+| Thông số | Giá trị (mm) | Cách đo |
+|---|---|---|
+| d₁ | 80 + 80 = 160 | Chiều cao `Base.stl` + cao độ trục vai trong `Base_Arm.stl` |
+| a₁ | 0 | Trục vai cắt trục khớp 1 |
+| a₂ | 100 | Khoảng cách hai tâm trục trong `Arm.stl` |
+| a₃ tới mặt bích | 120 | Trục khuỷu tới mặt đầu `End_Effector.stl` |
+| Tool | 36.5 | Giá trị của Host; `Gripper_Mount.stl` dài 36.3 |
+| d₂ + d₃ | 0 | Lệch ngang −35 + 24 + 11 triệt tiêu, với giả thiết các mặt lắp áp sát |
+
+## Forward Kinematics
+
+Ký hiệu c₁ = cos θ₁, s₁ = sin θ₁, c₂₃ = cos(θ₂ + θ₃), s₂₃ = sin(θ₂ + θ₃).
+
+Ma trận từng khâu:
+
+```math
+A_1=\begin{bmatrix}c_1&0&s_1&0\\s_1&0&-c_1&0\\0&1&0&d_1\\0&0&0&1\end{bmatrix},\quad
+A_i=\begin{bmatrix}c_i&-s_i&0&a_i c_i\\s_i&c_i&0&a_i s_i\\0&0&1&0\\0&0&0&1\end{bmatrix}\ (i=2,3)
 ```
 
-- Không dùng bộ 80 / 127.5 / 147.5 mm trong `robot_config.h`, các hình trong `Docs/Archive/` và preset "Vở DH" của Host. Hai số sau là chiều dài đọc nhầm trên bản vẽ, không phải khoảng cách giữa các trục.
+Tích T = A₁A₂A₃:
 
-## Động học thuận
-
-Tới O₃ (mm):
-
-```text
-r = 100·c₂ + 156.5·c₂₃
-x = r·c₁
-y = r·s₁
-z = 160 + 100·s₂ + 156.5·s₂₃
+```math
+{}^{0}T_3=\begin{bmatrix}c_1c_{23}&-c_1s_{23}&s_1&c_1(a_2c_2+a_3c_{23})\\s_1c_{23}&-s_1s_{23}&-c_1&s_1(a_2c_2+a_3c_{23})\\s_{23}&c_{23}&0&d_1+a_2s_2+a_3s_{23}\\0&0&0&1\end{bmatrix}
 ```
 
-Tới ngòi bút, x và y giữ công thức trên với `r` mới:
+Vị trí TCP (mm):
 
-```text
-r = 100·c₂ + 156.5·c₂₃ + h·s₂₃
-z = 160 + 100·s₂ + 156.5·s₂₃ − h·c₂₃
+```math
+\begin{aligned}r&=100\,c_2+156.5\,c_{23}\\x&=r\,c_1,\quad y=r\,s_1\\z&=160+100\,s_2+156.5\,s_{23}\end{aligned}
 ```
 
-![Hệ trục kèm bút, minh họa với h = 100 mm](rrr_frames_pen.png)
+Góc nghiêng của khâu cuối so với phương ngang là φ = θ₂ + θ₃. Ba khớp đã dùng hết cho x, y, z nên không đặt φ độc lập được: góc bút sẽ thay đổi theo vị trí khi viết chữ BK.
 
-Code FK và IK nằm ở [`Host/robot_model/kinematics.py`](../../Host/robot_model/kinematics.py).
+## FK tới ngòi bút
+
+Bút vuông góc khâu 3, chĩa theo −y₃, nên ngòi bút cách O₃ một đoạn h. Độ lệch này nằm trong ma trận tool, bảng DH giữ nguyên.
+
+![Hệ trục robot kèm bút vuông góc khâu 3, hệ T đặt ở ngòi bút](rrr_frames_pen.png)
+
+```math
+{}^{3}T_T=\begin{bmatrix}1&0&0&0\\0&0&-1&-h\\0&1&0&0\\0&0&0&1\end{bmatrix}
+```
+
+```math
+\begin{aligned}r&=100\,c_2+156.5\,c_{23}+h\,s_{23}\\x&=r\,c_1,\quad y=r\,s_1\\z&=160+100\,s_2+156.5\,s_{23}-h\,c_{23}\end{aligned}
+```
+
+Hình minh họa dùng h = 100 mm; giá trị thật chưa đo. Bút thẳng đứng khi θ₂ + θ₃ = 0.
+
+h càng dài thì bút càng ít nghiêng khi viết trên mặt bàn (z = 0). Các góc dưới đây tính với giới hạn khớp mềm của Host và chưa xét va chạm.
+
+| h (mm) | Nghiêng tại r = 160 mm | Nghiêng tại r = 200 mm | Nghiêng tại r = 240 mm |
+|---|---|---|---|
+| 60 | 48° | Vượt giới hạn θ₂ | Ngoài tầm với |
+| 100 | 38° | 25° | Ngoài tầm với |
+| 150 | 27° | 17° | 6° |
+
+## Xác nhận trên robot thật
+
+- [ ] Khoảng cách tâm vai tới tâm khuỷu là 100 mm
+- [ ] Cao độ trục vai so với mặt bàn là 160 mm
+- [ ] Cách gắn bút và khoảng cách từ trục khuỷu tới ngòi bút, gồm cả phần lệch khỏi trục khâu 3
+- [ ] Chiều quay dương của từng khớp khớp với dấu encoder
+- [ ] Vị trí θ = 0 của từng khớp so với công tắc home
