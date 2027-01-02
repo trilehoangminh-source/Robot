@@ -6,7 +6,7 @@
 ![Toolchain](https://img.shields.io/badge/Toolchain-Keil%20ARM%20Compiler%206.24-555555)
 ![Status](https://img.shields.io/badge/Status-Hardware%20validation%20pending-orange)
 
-Firmware điều khiển robot tay máy nối tiếp RRR ba bậc tự do (3-DOF), phát triển cho bài tập lớn môn Kỹ thuật Robot. Hệ thống sử dụng STM32F407VET6, FreeRTOS, PID vị trí, bộ lọc Kalman và giao thức UART nhị phân để kết nối với máy tính.
+Firmware điều khiển robot tay máy nối tiếp RRR ba bậc tự do (3-DOF), phát triển cho bài tập lớn môn Kỹ thuật Robot. Hệ thống sử dụng STM32F407VET6, FreeRTOS, PID vị trí, bộ lọc Kalman và giao thức nhị phân qua USART1 UART DMA để kết nối với máy tính.
 
 **Mục tiêu:** xây dựng firmware phân tầng, dễ kiểm thử và bảo trì; điều khiển ba khớp trong vòng lặp 1 kHz, tiếp nhận quỹ đạo từ Host, quản lý homing, gripper, trạng thái và các điều kiện an toàn.
 
@@ -17,7 +17,7 @@ Firmware điều khiển robot tay máy nối tiếp RRR ba bậc tự do (3-DOF
 
 ```mermaid
 flowchart LR
-    H["PC Host - Python<br/>GUI / FK / IK / Path planning"] <-->|"UART 115200, 8N1"| MCU["STM32F407VET6<br/>FreeRTOS + Firmware C"]
+    H["PC Host - Python<br/>GUI / FK / IK / Path planning"] <-->|"USART1 115200 / USB-UART"| MCU["STM32F407VET6<br/>FreeRTOS + Firmware C"]
     MCU -->|"6 PWM - 20 kHz"| D["2 x MDD3A"]
     D --> M["3 x DC geared motor<br/>J1 / J2 / J3"]
     M --> E["Quadrature encoders"]
@@ -37,13 +37,13 @@ Sơ đồ thể hiện kiến trúc hệ thống mục tiêu, không phải sơ 
 | Thành phần | Vai trò |
 |---|---|
 | PC Host (Python, phía tích hợp) | Giao diện, động học thuận/nghịch, lập kế hoạch đường đi và quỹ đạo, giao tiếp và logging |
-| STM32F407VET6 | Xử lý feedback, điều khiển vị trí, nội suy quỹ đạo, homing, safety và UART |
+| STM32F407VET6 | Xử lý feedback, điều khiển vị trí, nội suy quỹ đạo, homing, safety và USART1 DMA |
 | 3 động cơ JGB37-520, 12 V, 60 rpm | Chấp hành cho J1 (base), J2 (shoulder), J3 (elbow), theo phần cứng dự kiến |
 | 2 driver Cytron MDD3A | Điều khiển DC motor bằng dual-PWM; sử dụng 3 kênh |
 | Quadrature encoder và limit switch | Phản hồi góc/vận tốc, xác lập tham chiếu và kiểm tra giới hạn |
 | SG90 | Điều khiển đóng/mở gripper; chưa có feedback vị trí cơ khí độc lập |
 
-Firmware V1.0 sử dụng một MCU và UART DMA; không phụ thuộc CAN, ROS 2 hoặc micro-ROS. Host hoàn chỉnh không nằm trong phạm vi source firmware hiện tại.
+Firmware V1.0 sử dụng một MCU và USART1 DMA; không phụ thuộc CAN, ROS 2 hoặc micro-ROS. Host hoàn chỉnh không nằm trong phạm vi source firmware hiện tại.
 
 ## 2. Kiến trúc phần mềm
 
@@ -59,7 +59,7 @@ flowchart TB
     P --> PS["STM32 adapter"]
     P -.-> SIM["Simulation adapter<br/>Native tests"]
     PS --> D["Device<br/>Motor / Encoder / MDD3A / SG90 / Limit switch"]
-    D --> B["BSP<br/>PWM / Encoder / GPIO / UART / Timer / Timebase"]
+    D --> B["BSP<br/>PWM / Encoder / GPIO / UART DMA / Timer / Timebase"]
     C -.->|"Through Comm Task"| B
     B --> HAL["STM32 HAL / CMSIS"]
     HAL --> HW["MCU peripherals"]
@@ -209,14 +209,14 @@ Source: [`trajectory_controller.c`](Firmware/Controller/trajectory_controller.c)
 | Task | Priority CMSIS | Chu kỳ | Trách nhiệm |
 |---|---:|---:|---|
 | Control | High (40) | 1 ms, TIM6 notification | Single-owner Robot Manager, safety, PID, actuator và snapshot |
-| Communication | AboveNormal (32) | Theo sự kiện | RX parser, dispatch, response, single-owner UART TX DMA |
+| Communication | AboveNormal (32) | Theo sự kiện | RX parser, dispatch, response, single-owner UART DMA TX |
 | Robot | Normal (24) | 10 ms | Gửi application step request; không ghi actuator |
 | Telemetry | BelowNormal (16) | 20 ms | Đọc snapshot nhất quán, đóng gói telemetry |
 
 ```mermaid
 flowchart TB
     IRQ["TIM6 ISR - 1 kHz"] -->|"Task notification"| CT["Control Task<br/>1 ms / P40"]
-    RX["UART RX DMA / ISR"] --> CM["Communication Task<br/>Event-driven / P32"]
+    RX["UART IDLE + DMA HT/TC / ISR"] --> CM["Communication Task<br/>Event-driven / P32"]
     RT["Robot Task<br/>10 ms / P24"] -->|"One pending request"| APP["Application mailbox"]
     CM --> Q["Command queue<br/>STOP and heartbeat mailboxes"]
     Q --> CT
@@ -228,7 +228,7 @@ flowchart TB
     TT --> TM["Latest telemetry<br/>Two mailboxes by type"]
     RESP --> CM
     TM --> CM
-    CM -->|"Priority selection"| TX["UART TX DMA"]
+    CM -->|"Priority selection"| TX["UART DMA TX"]
     classDef high fill:#DBEAFE,stroke:#2563EB,color:#172554;
     classDef medium fill:#F3E8FF,stroke:#9333EA,color:#581C87;
     classDef low fill:#DCFCE7,stroke:#16A34A,color:#14532D;
@@ -242,7 +242,7 @@ flowchart TB
 - Control Task xử lý STOP, heartbeat và tối đa hai command thường mỗi lượt, sau đó chạy control/safety; tối đa một application request được xử lý sau control step. `robot_application_step()` hiện chủ yếu cập nhật timestamp; homing và safety không bị chuyển sang chu kỳ 10 ms.
 - Robot/Telemetry Task dùng lập lịch theo thời điểm tuyệt đối; không tích lũy nhiều step chạy bù khi trễ.
 - Shared Data dùng vùng critical section giới hạn; snapshot nhất quán, không dùng `volatile` thay cơ chế đồng bộ.
-- Communication Task ưu tiên ACK/NACK/FAULT/EVENT trước telemetry đang chờ; không ngắt frame DMA đang truyền. Telemetry mới có thể thay thế bản cũ cùng loại.
+- Communication Task ưu tiên ACK/NACK/FAULT/EVENT trước telemetry đang chờ; không ngắt frame UART đang truyền. Telemetry mới có thể thay thế bản cũ cùng loại.
 - DWT cycle counter cung cấp diagnostics execution cycles, wake latency, application cycles và deadline miss. Số đo nội bộ hiện chưa phải bằng chứng WCET toàn hệ thống hay hard real-time.
 
 Source: [`control_task.c`](Firmware/Tasks/control_task.c), [`shared_data.c`](Firmware/Tasks/shared_data.c), [`communication_task.c`](Firmware/Tasks/communication_task.c), [`robot_task.c`](Firmware/Tasks/robot_task.c), [`telemetry_task.c`](Firmware/Tasks/telemetry_task.c).
@@ -276,15 +276,20 @@ Sơ đồ là các chuyển trạng thái chính; điều kiện đầy đủ n�
 
 Homing dùng trình tự hai lần tiếp cận switch: kiểm tra trạng thái ban đầu, giải phóng switch nếu cần, seek, backoff, tiếp cận chậm, ghi reference encoder và đồng bộ controller. Raw switch được kiểm tra trong control path; debounce dùng để xác nhận trạng thái. Thứ tự, chiều và home offset thực tế chưa được kiểm chứng.
 
-Safety theo dõi communication timeout, giới hạn vị trí, limit switch, encoder feedback, tracking error, homing timeout, driver fault (khi có dữ liệu hợp lệ), deadline miss, trajectory fault và E-stop input (khi được tích hợp). Chưa có xác nhận E-stop phần cứng; STOP qua UART không thay thế E-stop.
+Safety theo dõi communication timeout, giới hạn vị trí, limit switch, encoder feedback, tracking error, homing timeout, driver fault (khi có dữ liệu hợp lệ), deadline miss, trajectory fault và E-stop input (khi được tích hợp). Chưa có xác nhận E-stop phần cứng; STOP qua USART1 UART DMA không thay thế E-stop.
 
 **Startup guard hiện tại:** khi chưa bind Robot Manager/configuration hợp lệ, Control Task suspend, TIM6 control không được start, không tự enable actuator. Communication hỗ trợ PING/GET_INFO tĩnh; command cần Robot Manager trả NACK_BUSY; không phát feedback giả. STOP vẫn có đường yêu cầu riêng. Không vô hiệu guard chỉ để thử động cơ.
 
 Source: [`robot.c`](Firmware/Application/robot.c), [`state_machine.c`](Firmware/Application/state_machine.c), [`safety.c`](Firmware/Application/safety.c), [`homing.c`](Firmware/Application/homing.c), [`gripper.c`](Firmware/Application/gripper.c).
 
-## 6. UART Binary Protocol V1.0
+## 6. Binary Protocol V1.0 qua USART1 UART DMA
 
-USART1, 115200 bps, 8N1, full-duplex, RX circular DMA và TX DMA. Số nhiều byte theo little-endian; góc dùng float32 rad, vận tốc rad/s, thời gian uint32 ms.
+USART1 TX PA9 / RX PA10, 115200 baud 8N1, nối Host qua bộ USB-UART logic 3,3 V.
+RX dùng DMA2 Stream2 Channel4 circular 256 byte và ring 512 byte (511 usable);
+TX dùng DMA2 Stream7 Channel4 normal, buffer static 256 byte. Comm Task là owner
+TX duy nhất. MCU không biết COM đang mở/đóng: heartbeat và transport fault quyết
+định mất liên lạc. Số nhiều byte little-endian; góc float32 rad, vận tốc rad/s,
+thời gian uint32 ms. Nạp/debug dùng ST-Link SWD; USB CDC đã rời active build từ 8.7.
 
 ```mermaid
 flowchart LR
@@ -328,14 +333,14 @@ sequenceDiagram
     participant C as Comm Task
     participant S as Shared Data
     participant R as Control Task
-    H->>C: UART DMA frame
+    H->>C: Binary frame over UART DMA
     C->>C: Parse and validate CRC / payload
     C->>S: Command / STOP / heartbeat
     R->>S: Read pending requests
     R->>R: State and safety checks
     R->>S: ACK/NACK or response
     S-->>C: Priority response
-    C-->>H: UART TX DMA
+    C-->>H: UART DMA TX
 ```
 
 ACK xác nhận lệnh được chấp nhận, không đồng nghĩa chuyển động đã hoàn thành; EVENT thông báo hoàn thành. Response giữ SEQ request; telemetry/event dùng sequence riêng. Retry cùng SEQ và nội dung được xử lý bằng cache; HEARTBEAT không ACK. ACK status `0x00` và chính sách reconnect hiện hành vẫn cần thống nhất với Host.
@@ -349,7 +354,7 @@ ACK xác nhận lệnh được chấp nhận, không đồng nghĩa chuyển đ
 | CONTROL_DEBUG | 20 ms / 50 Hz khi bật (mặc định tắt) |
 | Telemetry maximum age | 40 ms |
 
-JOINT_STATE dùng q/dq từ feedback Robot Manager. CONTROL_DEBUG dùng sai số `q_ref - estimated_q` và requested output. Snapshot invalid, stale hoặc không hữu hạn không được phát như dữ liệu hợp lệ. Hai loại telemetry cùng bật dùng 4.500 byte/s (khoảng 39,1% băng thông TX lý thuyết 115200 8N1), chưa tính response/event và overhead thời gian thực.
+JOINT_STATE dùng q/dq từ feedback Robot Manager. CONTROL_DEBUG dùng sai số `q_ref - estimated_q` và requested output. Snapshot invalid, stale hoặc không hữu hạn không được phát như dữ liệu hợp lệ. Hai loại telemetry cùng bật dùng 4.500 byte/s trên UART (39,1% của 11.520 byte/s ở 115200 8N1), chưa tính response/event. Bench J1 dùng 2.200 byte/s; không phát telemetry góc giả. Timeout 100/500 ms giữ từ baseline, cần đo timing trên phần cứng.
 
 Source: [`communication_config.h`](Firmware/Config/communication_config.h), [`protocol.h`](Firmware/Communication/protocol.h), [`command.c`](Firmware/Communication/command.c), [`telemetry.c`](Firmware/Communication/telemetry.c).
 
@@ -371,7 +376,8 @@ STM32F407VET6 Cortex-M4F, HSE 8 MHz, SYSCLK 168 MHz, Flash 512 KiB, SRAM danh đ
 | Control timer | TIM6, 1 kHz, PSC=83 ARR=999; IRQ priority 5 |
 | HAL timebase | TIM7 |
 | RTOS tick | SysTick, 1 kHz |
-| UART | USART1 PA9 TX, PA10 RX; DMA2 Stream2 RX / Stream7 TX, Channel 4 |
+| USART1 | TX PA9 / RX PA10, 115200 8N1; RX DMA2 Stream2 Ch4 circular, TX Stream7 Ch4 normal; UART/DMA IRQ 6 |
+| ST-Link SWD | PA13 SWDIO / PA14 SWCLK; Flash algorithm STM32F4xx_512.FLM |
 | Stack | 512 words (2.048 byte) mỗi task ứng dụng |
 | FreeRTOS heap | 32.768 byte |
 
@@ -426,9 +432,26 @@ cd Robot
 .\Firmware\Tests\Unit\run_tests.cmd
 ```
 
-Script dùng MSVC C11, `/W4 /WX`; kiểm tra đường dẫn `vcvars64.bat` nếu Build Tools được cài ở vị trí khác. Test runner hiện khai báo 17 executable test groups, bao phủ Algorithm, BSP math, Device, Platform, Controller, FSM, Safety, Homing, Gripper, Robot Manager, Communication, Shared Data, UART DMA mock và task pipeline.
+Script dùng MSVC C11, `/W4 /WX`; kiểm tra đường dẫn `vcvars64.bat` nếu Build Tools được cài ở vị trí khác. Test runner hiện khai báo 18 executable test groups, bao phủ Algorithm, BSP math, Device, Platform, Controller, FSM, Safety, Homing, Gripper, Robot Manager, Communication, Shared Data, UART DMA runtime với hardware/RTOS mock và task pipeline.
 
-### Kết quả build/test đã báo cáo (27/11/2026)
+Thiết kế hiện hành là [ST-Link + UART DMA 8.7](Readme/Experiments/UART_DMA_STLINK_8_7.md), thay thế USB CDC 8.4. Sau Generate Code, chạy `python Firmware/Tools/configure_stlink.py`, `python Firmware/Tools/check_uart_project.py`, native tests rồi rebuild cả production/bench. Bản USB cũ nằm trong Git và backup; audit/test USB cũ không thuộc cấu hình hiện hành.
+
+PING không kích hoạt motor:
+
+```powershell
+python Firmware/Tests/HostTools/uart_ping.py COM5 --seq 0 --count 5 --split
+```
+
+Thay COM5 bằng cổng của USB-UART. Nối TX adapter→PA10, RX adapter←PA9, GND chung,
+logic 3,3 V. Không nối DTR/RTS vào reset/BOOT. Dùng ST-Link riêng để nạp/debug;
+không mặc định ST-Link có Virtual COM Port.
+
+Bench J1 riêng: `Firmware/MDK-ARM/J1_Bench.uvprojx` và output `J1_Bench/J1_Bench.hex`.
+Sau PING seq0..4, next seq5, chạy `python Firmware/Tests/HostTools/j1_smoke.py COM5 --seq 5`.
+Chỉ gõ `START J1` khi bàn thử đã sẵn sàng. Không tự quay sau flash/reset/mở COM.
+PB7 HIGH là marker boot sớm, không xác nhận UART/control/motor hoạt động.
+
+### Baseline 8.3 trước migration (27/11/2026)
 
 | Hạng mục | Kết quả |
 |---|---|
@@ -447,7 +470,7 @@ Số liệu lấy từ báo cáo build/test ở mốc 8.3 của dự án, không
 | Config, BSP, Device, Platform | Đã triển khai nền tảng; còn adapter dịch vụ STM32 |
 | PID, Kalman, Interpolation | Đã triển khai, native tests |
 | Joint / Trajectory Controller | Đã triển khai; START chỉ simulation |
-| UART Protocol / Communication | Đã triển khai, native tests và DMA mock |
+| USART1 DMA / Binary Protocol V1.0 | Khôi phục 8.7; 18 nhóm regression native PASS; chưa xác nhận PING thật |
 | Robot Manager / FSM / Safety / Homing / Gripper | Đã triển khai logic; chưa kiểm chứng phần cứng |
 | FreeRTOS bốn task | Đã triển khai, integration test |
 | STM32 build | Thành công theo báo cáo |
