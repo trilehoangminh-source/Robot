@@ -1,9 +1,0 @@
-*** Using Compiler 'V6.24', folder: 'D:\keilc\arm\ARM\ARMCLANG\Bin'
-Build target 'Firmware'
-compiling control_task.c...
-linking...
-Firmware\Firmware.axf: error: L6050U: The code size of this image (37758 bytes) exceeds the maximum allowed for this version of the linker.
-Finished: 0 information, 0 warning, 0 error and 1 fatal error messages.
-"Firmware\Firmware.axf" - 1 Error(s), 0 Warning(s).
-Target not created.
-Build Time Elapsed:  00:00:01
