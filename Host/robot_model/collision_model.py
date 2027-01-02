@@ -12,7 +12,7 @@ from dataclasses import dataclass
 from typing import List, Optional, Tuple
 import numpy as np
 
-from kinematics_spg30e import SPG30EKinematics
+from robot_model.kinematics import SPG30EKinematics
 
 
 @dataclass

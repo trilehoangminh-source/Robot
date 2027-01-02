@@ -6,7 +6,7 @@ Ngày 2026-11-30, Asia/Saigon. Root `D:\STUDY_WITH_ME\HK261\Ki_Thuat_Robot\BTL\R
 
 ## 1. Bằng chứng kế thừa
 
-Đã đọc toàn bộ CSV/JSON thuộc sáu bộ `build/j1b11_low_speed_{forward,reverse}_{015,020}*`, `build/j1b11_{forward,reverse}_020_stop*`. Hash và tóm tắt từng input tại [build/j1b12_input_audit.json](../../build/j1b12_input_audit.json). Dữ liệu gốc giữ nguyên.
+Đã đọc toàn bộ CSV/JSON thuộc sáu bộ `build/j1b11_low_speed_{forward,reverse}_{015,020}*`, `build/j1b11_{forward,reverse}_020_stop*`. Hash và tóm tắt từng input tại [build/j1b12_input_audit.json](data/j1b12_input_audit.json). Dữ liệu gốc giữ nguyên.
 
 - Forward0.15: motor_complete=true, không motor fault, nhưng session/trace incomplete; timeout request0x69 tại index837, SEQ73, sau33.672s. Đây không phải total timeout60s hoặc NO_COUNTS. Chưa đủ byte UART capture để kết luận duy nhất nguyên nhân mất reply.
 - Reverse0.15: session và1000trace complete; velocity settling chưa đạt theo analysis.

@@ -75,7 +75,7 @@ Toàn bộ bộ điều khiển kế thừa nguyên vẹn từ **J1B15** (không
 
 ### 3.2. Keil AC6.24 Build, Tài nguyên RAM / Stack / Heap / UART
 
-Chi tiết lưu trong [build/3dof_b3_verification.json](../../build/3dof_b3_verification.json):
+Chi tiết lưu trong [build/3dof_b3_verification.json](data/3dof_b3_verification.json):
 
 | Target | Kết quả build | Program Size | SHA256 `.hex` | Bảo toàn |
 | --- | --- | --- | --- | --- |

@@ -1,8 +1,8 @@
 """Vẽ hệ trục DH trên CAD robot RRR theo quy ước trong AGENTS.md.
 
-Hình chuẩn:  python Readme/Figures/draw_frames.py
-Tư thế khác: python Readme/Figures/draw_frames.py --pose 30 60 -90 --out out.png
-Kèm bút:     python Readme/Figures/draw_frames.py --pen 100 --out out.png
+Hình chuẩn:  python Hardware/Kinematics/draw_frames.py
+Tư thế khác: python Hardware/Kinematics/draw_frames.py --pose 30 60 -90 --out out.png
+Kèm bút:     python Hardware/Kinematics/draw_frames.py --pen 100 --out out.png
 """
 import argparse
 import sys
@@ -16,10 +16,9 @@ import numpy as np
 from matplotlib.collections import PolyCollection
 
 HERE = Path(__file__).resolve().parent
-HOST = HERE.parents[1] / "Host" / "host_computer_spg30e"
-sys.path.insert(0, str(HOST))
-import stl_loader  # noqa: E402
-from kinematics_spg30e import SPG30EKinematics  # noqa: E402
+sys.path.insert(0, str(HERE.parents[1] / "Host"))
+from robot_model import stl_loader  # noqa: E402
+from robot_model.kinematics import SPG30EKinematics  # noqa: E402
 
 # Quy ước hình vẽ: đổi ở đây thì đổi cả AGENTS.md.
 AXIS_COLORS = {"x": "#d62828", "y": "#2a9d3a", "z": "#1d5fd6"}
@@ -59,9 +58,9 @@ def load_parts():
         return frame, subdivide(transform_fn(points).reshape(-1, 3, 3)), pastel(color)
 
     with mock.patch.object(stl_loader, "_build_part_from_stl", full_mesh):
-        parts = stl_loader._build_all_parts(str(HOST / "stl"))
+        parts = stl_loader._build_all_parts(stl_loader.STL_DIR)
     if not parts:
-        raise FileNotFoundError(f"Không có STL trong {HOST / 'stl'}")
+        raise FileNotFoundError(f"Không có STL trong {stl_loader.STL_DIR}")
     return parts
 
 

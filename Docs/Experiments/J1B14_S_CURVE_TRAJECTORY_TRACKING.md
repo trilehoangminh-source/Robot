@@ -8,7 +8,7 @@ Không có mode Trapezoidal bench hiện hữu trong source đã tìm kiếm; kh
 
 ## 1. Audit hardware J1B13 thực tế
 
-Đọc toàn bộ `build/j1b13_forward_p05_t2_startup.csv`, `.trace.csv`, `.trace.json`, `.trajectory.session.json`, `.trajectory.json`, `.trajectory.trace.analysis.csv`. Hash inputs tại [build/j1b14_j1b13_audit.json](../../build/j1b14_j1b13_audit.json). Không sửa các dữ liệu này. Báo cáo J1B13 đã thêm mục12 với kết quả audit; ghi rõ phép chạy do người dùng thực hiện sau thời điểm bàn giao J1B13.
+Đọc toàn bộ `build/j1b13_forward_p05_t2_startup.csv`, `.trace.csv`, `.trace.json`, `.trajectory.session.json`, `.trajectory.json`, `.trajectory.trace.analysis.csv`. Hash inputs tại [build/j1b14_j1b13_audit.json](data/j1b14_j1b13_audit.json). Không sửa các dữ liệu này. Báo cáo J1B13 đã thêm mục12 với kết quả audit; ghi rõ phép chạy do người dùng thực hiện sau thời điểm bàn giao J1B13.
 
 | MCU timestamp | Bằng chứng |
 |---|---|

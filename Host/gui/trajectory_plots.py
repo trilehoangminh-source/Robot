@@ -18,7 +18,7 @@ from PyQt5.QtCore import Qt, QPointF, QRectF
 from PyQt5.QtGui import QColor, QFont, QPainter, QPen, QBrush
 from PyQt5.QtWidgets import QWidget
 
-from kinematics_spg30e import TrajectoryData
+from robot_model.kinematics import TrajectoryData
 
 
 def _nice_ticks(vmin: float, vmax: float, count: int = 5) -> Tuple[float, float, List[float]]:

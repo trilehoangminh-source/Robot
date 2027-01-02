@@ -14,8 +14,8 @@ import os
 from typing import Dict, List, Optional, Tuple
 import numpy as np
 
-from kinematics_spg30e import SPG30EKinematics, TrajectoryData
-from collision_model import SPG30ECollisionChecker
+from robot_model.kinematics import SPG30EKinematics, TrajectoryData
+from robot_model.collision_model import SPG30ECollisionChecker
 
 
 class SPG30EWorkspacePlanner:

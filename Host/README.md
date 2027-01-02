@@ -5,8 +5,12 @@ Phần mềm điều khiển, mô phỏng 3D Solid từ **9 file STL SolidWorks 
 > **Không cần cài MuJoCo, không cần Matplotlib** — chỉ cần `PyQt5`, `numpy`, `pyserial` (chạy mượt 40–60 FPS trên Windows).
 
 ## Chạy chương trình
+
+Chạy từ thư mục gốc của repo:
+
 ```powershell
-python host_gui.py
+pip install -r Host/requirements.txt
+python Host/host_gui.py
 ```
 
 ## Hai chuẩn kích thước DH tích hợp sẵn (đổi 1 click trong Tab `6. Cấu hình`)
@@ -24,12 +28,16 @@ python host_gui.py
 - **Host → STM32 (15 lệnh):** `PING (0x01)`, `GET_INFO (0x02)`, `GET_STATE (0x03)`, `ENABLE (0x10)`, `DISABLE (0x11)`, `HOME (0x12)`, `SET_JOINT (0x20, <3f)`, `TRAJECTORY_BEGIN (0x22, <HH)`, `TRAJECTORY_POINT (0x21, <HHI3f, tối đa 128 điểm)`, `TRAJECTORY_START (0x23, <H)`, `TRAJECTORY_CLEAR (0x24)`, `GRIPPER (0x30, 0=open/1=close)`, `STOP (0x40)`, `RESET_FAULT (0x41)`, `HEARTBEAT (0x50, tự gửi mỗi 100 ms)`.
 - **STM32 → Host (9 bản tin):** `ACK (0x80)`, `NACK (0x81)`, `PONG (0x82)`, `ROBOT_INFO (0x83)`, `STATE_REPLY (0x84)`, `JOINT_STATE (0x90, mỗi 20 ms → vẽ chồng lên đồ thị Joints!)`, `CONTROL_DEBUG (0x91)`, `FAULT (0xA0)`, `EVENT (0xA1)`.
 
-## Các file trong thư mục
-- `host_gui.py` — Giao diện chính 6 Tab (`FK/IK`, `Đồ thị & CSV`, `Chuỗi điểm`, `C-Space & WS`, `DH & Kỳ dị`, `Cấu hình`).
-- `serial_stm32.py` — Codec & Stream Parser nhị phân chuẩn `UART Protocol V1.0` (CRC-16/CCITT-FALSE, ACK/retry, Heartbeat 100 ms).
-- `kinematics_spg30e.py` — Standard DH, FK, IK giải tích đa nhánh, Jacobian/Singularity, Encoder, Quintic/Cubic.
-- `collision_model.py` — Kiểm tra va chạm 3 tầng (Giới hạn khớp mềm `[-150,150] / [-10,190] / [-135,135]` → Mặt bàn & Hộp đế → Tự va chạm trụ).
-- `workspace_planner.py` — Quét Safe C-Space + Safe Workspace 3D + Hoạch định quỹ đạo thời gian thực Cartesian & Joint-space.
-- `trajectory_plots.py` — 3 bộ đồ thị (`Joints + JOINT_STATE`, `TCP`, `TCP Path 3D`) và xuất CSV phân tích + CSV `UART V1.0`.
-- `stl_loader.py` & `stl/` — Nạp, rút gọn và căn chỉnh tự động 9 file STL SolidWorks.
-- `viewport_3d.py` — Khung mô phỏng 3D Solid tự tô đỏ khi va chạm.
+## Cấu trúc thư mục
+
+| Đường dẫn | Nội dung |
+|---|---|
+| `host_gui.py` | Giao diện chính 6 Tab, điểm khởi chạy |
+| `robot_model/kinematics.py` | Standard DH, FK, IK giải tích đa nhánh, Jacobian, Encoder, Quintic/Cubic |
+| `robot_model/collision_model.py` | Kiểm tra va chạm 3 tầng: giới hạn khớp, mặt bàn và hộp đế, tự va chạm |
+| `robot_model/stl_loader.py` | Nạp, rút gọn và căn chỉnh 9 file trong `Hardware/CAD/stl/` |
+| `planning/workspace_planner.py` | Quét C-Space, workspace và hoạch định quỹ đạo Cartesian, Joint-space |
+| `communication/serial_stm32.py` | UART Protocol V1.0: CRC, parser, ACK/retry, Heartbeat |
+| `gui/viewport_3d.py` | Khung mô phỏng 3D, tô đỏ khi va chạm |
+| `gui/trajectory_plots.py` | Đồ thị Joints, TCP, TCP Path 3D và xuất CSV |
+| `output/` | File sinh ra khi chạy: cache lưới, C-Space, CSV. Không commit |

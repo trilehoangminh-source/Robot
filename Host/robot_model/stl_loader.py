@@ -5,7 +5,7 @@ Bộ nạp & chuẩn hóa mô hình CAD 3D (.STL) chính chủ của robot 3-DOF
   1. Chuẩn STL Thực / ABC1 (mặc định): O0 tại mặt bàn (z=0), d1=160, a2=100 (KHÔNG giãn Arm.stl!), a3=156.5 mm.
   2. Chuẩn Vở DH / PDF:                O0 tại mặt trên đế (z_bàn=-80), d1=80, a2=127.5, a3=147.5 mm.
 
-Mỗi cấu hình tự sinh bộ đệm nhị phân riêng trong stl/ để chuyển đổi Preset tức thì (< 50 ms).
+Mỗi cấu hình tự sinh bộ đệm nhị phân riêng trong Host/output/mesh_cache/ để chuyển đổi Preset tức thì (< 50 ms).
 """
 
 import os
@@ -15,6 +15,10 @@ from typing import Dict, List, Optional, Tuple
 import numpy as np
 
 CACHE_VERSION = 6
+
+HOST_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+STL_DIR = os.path.join(os.path.dirname(HOST_DIR), "Hardware", "CAD", "stl")
+CACHE_DIR = os.path.join(HOST_DIR, "output", "mesh_cache")
 
 
 @dataclass
@@ -411,12 +415,12 @@ def load_spg30e_meshes(
 ) -> List[MeshPart]:
     """Nạp bộ mô hình 3D STL khớp kích thước DH hiện hành (tự lưu cache riêng theo bộ kích thước)."""
     if stl_dir is None:
-        stl_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "stl")
+        stl_dir = STL_DIR
     if not os.path.isdir(stl_dir):
         return []
 
     tag = f"{int(round(L1*10))}_{int(round(L2*10))}_{int(round(L3*10))}_{1 if base_origin_at_table else 0}"
-    cache_path = os.path.join(stl_dir, f"spg30e_cache_{tag}.npz")
+    cache_path = os.path.join(CACHE_DIR, f"spg30e_cache_{tag}.npz")
 
     if not force_rebuild and os.path.isfile(cache_path):
         try:
@@ -472,6 +476,7 @@ def load_spg30e_meshes(
                 save_dict[pfx + "has_slide"] = np.array(0, dtype=np.int32)
                 save_dict[pfx + "slide"] = np.zeros(3, dtype=np.float32)
         try:
+            os.makedirs(CACHE_DIR, exist_ok=True)
             np.savez_compressed(cache_path, **save_dict)
         except Exception:
             pass

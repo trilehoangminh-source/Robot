@@ -28,8 +28,8 @@ Kiểm tra offline PASS cho cả ba bộ: telemetry liên tục 20 ms, trace li�
 
 Artifacts audit mới:
 
-- [Timeline CSV](../../build/j1b11_arrival_audit.timeline.csv): 38 hàng sự kiện, giữ các field telemetry và các sự kiện trace quan trọng; P tái dựng từ trace được gắn provenance, không suy P đang hoạt động khi PI bị inhibited.
-- [Audit JSON](../../build/j1b11_arrival_audit.json): SHA256 inputs/source, phạm vi trace, endpoint, cuối CSV và kết quả kiểm tra.
+- [Timeline CSV](data/j1b11_arrival_audit.timeline.csv): 38 hàng sự kiện, giữ các field telemetry và các sự kiện trace quan trọng; P tái dựng từ trace được gắn provenance, không suy P đang hoạt động khi PI bị inhibited.
+- [Audit JSON](data/j1b11_arrival_audit.json): SHA256 inputs/source, phạm vi trace, endpoint, cuối CSV và kết quả kiểm tra.
 
 Các dữ liệu gốc không bị sửa. Session không lưu firmware hash nên không thể chứng minh byte-for-byte firmware đã chạy giống source hiện hành; kết luận source dựa trên phiên J1B11 người dùng mô tả và sự phù hợp rất cụ thể giữa state/reason/timing thực nghiệm với source.
 

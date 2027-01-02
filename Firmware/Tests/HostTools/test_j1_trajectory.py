@@ -40,7 +40,7 @@ class TrajectoryPort(PositionPort):
 
 class QuinticTests(unittest.TestCase):
     def test_host_golden_vectors_and_derivatives(self):
-        source=ROOT/'Host/host_computer_spg30e/kinematics_spg30e.py'
+        source=ROOT/'Host/robot_model/kinematics.py'
         node=next(n for n in ast.walk(ast.parse(source.read_text(encoding='utf-8-sig'))) if isinstance(n,ast.FunctionDef) and n.name=='time_scaling_arrays')
         node.decorator_list=[];ns={'np':np,'Tuple':typing.Tuple}
         exec(compile(ast.Module(body=[node],type_ignores=[]),'<read-only Host formula>','exec'),ns)

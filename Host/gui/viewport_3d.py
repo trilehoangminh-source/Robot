@@ -17,9 +17,9 @@ from PyQt5.QtCore import Qt, QPointF
 from PyQt5.QtGui import QColor, QFont, QPainter, QPen, QBrush, QLinearGradient, QPolygonF
 from PyQt5.QtWidgets import QWidget
 
-from collision_model import BoxObstacle
-from kinematics_spg30e import SPG30EConfig
-from stl_loader import MeshPart, load_spg30e_meshes
+from robot_model.collision_model import BoxObstacle
+from robot_model.kinematics import SPG30EConfig
+from robot_model.stl_loader import MeshPart, load_spg30e_meshes
 
 
 class SPG30E3DViewport(QWidget):

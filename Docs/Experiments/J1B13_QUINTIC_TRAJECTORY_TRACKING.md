@@ -6,7 +6,7 @@ Ngày 2026-11-30, Asia/Saigon. Root `D:\STUDY_WITH_ME\HK261\Ki_Thuat_Robot\BTL\R
 
 ## 1. Đóng J1B12 bằng dữ liệu có thật
 
-Đọc toàn bộ CSV, trace CSV và JSON hiện có của17sessions trong `build/j1b12*`. Tính lại endpoint raw error từ CSV và đối chiếu session/DONE, không tự tạo dữ liệu thực nghiệm thiếu. Danh sách từng session, số dòng, SHA256 và kết quả: [build/j1b13_j1b12_closeout.json](../../build/j1b13_j1b12_closeout.json).
+Đọc toàn bộ CSV, trace CSV và JSON hiện có của17sessions trong `build/j1b12*`. Tính lại endpoint raw error từ CSV và đối chiếu session/DONE, không tự tạo dữ liệu thực nghiệm thiếu. Danh sách từng session, số dòng, SHA256 và kết quả: [build/j1b13_j1b12_closeout.json](data/j1b13_j1b12_closeout.json).
 
 | Nhóm thực nghiệm | Kết quả | Absolute endpoint error(rad) |
 |---|---|---|
@@ -30,7 +30,7 @@ Kp4: braking10446ms, remaining0.105032802rad, threshold0.105615526rad, estimated
 - `serial_stm32.py:541` trở đi: production UART V1.0 upload BEGIN0x22→POINT0x21(`<HHI3f`, rad, timestamp ms, tối đa128points)→START0x23. Chỉ tham khảo framing/SEQ/ACK/units; không dùng pipeline GUI upload để điều khiển mode bench này.
 - README Host để xác định phạm vi chương trình và cấu hình cũ; **không sao chép tham số motor SPG30E, DH hoặc gains của GUI**.
 
-Hash trước/sau và danh sách đủ38files giữ nguyên, kể cả không tạo thêm file/cache trong Host: [build/j1b13_host_source_hashes.json](../../build/j1b13_host_source_hashes.json). Golden tests tách AST của đúng function vào bộ nhớ, không import GUI/module Host hoặc ghi source.
+Hash trước/sau và danh sách đủ38files giữ nguyên, kể cả không tạo thêm file/cache trong Host: [build/j1b13_host_source_hashes.json](data/j1b13_host_source_hashes.json). Golden tests tách AST của đúng function vào bộ nhớ, không import GUI/module Host hoặc ghi source.
 
 ## 3. Generator C portable và feasibility
 
@@ -155,7 +155,7 @@ Short/fault windows có thể ít samples hoặc0; Host lưu partial/trace unava
 - Python **54tests PASS**, gồm4trajectory tests cho Host parity, invalid CLI never opens serial, full1000trace transfer, STOP/Ctrl+C partial/auto-close, diagnostics, analysis metrics/plots/trace reconstruction; `build/j1b13_python.log`. Fake serial/temp artifacts, không COM thật.
 - Project/UART audits PASS:72bench/66production sources; isolation,1ms timer/IRQ/RTOS và DMA SRAM bounds. Host exact tree/hash unchanged38files.
 
-Manifest bàn giao gồm hashes source/HEX/logs và xác nhận dữ liệu J1B12/Host không đổi: [build/j1b13_verification.json](../../build/j1b13_verification.json).
+Manifest bàn giao gồm hashes source/HEX/logs và xác nhận dữ liệu J1B12/Host không đổi: [build/j1b13_verification.json](data/j1b13_verification.json).
 
 ```powershell
 cmd /c Firmware\Tests\Unit\run_tests.cmd

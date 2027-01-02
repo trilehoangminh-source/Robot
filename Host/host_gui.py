@@ -21,7 +21,7 @@ Tính năng đầy đủ:
      - Giải mã đầy đủ 9 gói tin STM32 -> Host (ACK/NACK/PONG/ROBOT_INFO/STATE_REPLY/JOINT_STATE/CONTROL_DEBUG/FAULT/EVENT)
 
 Chạy chương trình:
-    python host_gui.py
+    python Host/host_gui.py
 """
 
 import json
@@ -62,17 +62,17 @@ from PyQt5.QtWidgets import (
     QWidget,
 )
 
-from kinematics_spg30e import SPG30EConfig, SPG30EKinematics, TrajectoryData
-from collision_model import SPG30ECollisionChecker
-from workspace_planner import SPG30EWorkspacePlanner
-from serial_stm32 import (
+from robot_model.kinematics import SPG30EConfig, SPG30EKinematics, TrajectoryData
+from robot_model.collision_model import SPG30ECollisionChecker
+from planning.workspace_planner import SPG30EWorkspacePlanner
+from communication.serial_stm32 import (
     STM32UartV1Comm,
     JointStateTelemetry,
     MAX_TRAJECTORY_POINTS,
     decode_fault_flags,
 )
-from viewport_3d import SPG30E3DViewport
-from trajectory_plots import (
+from gui.viewport_3d import SPG30E3DViewport
+from gui.trajectory_plots import (
     JointPlotsWidget,
     TcpPlotsWidget,
     TcpPath3DWidget,
@@ -82,7 +82,8 @@ from trajectory_plots import (
 
 APP_DIR = os.path.dirname(os.path.abspath(__file__))
 CONFIG_PATH = os.path.join(APP_DIR, "config.json")
-EXPORT_DIR = os.path.join(APP_DIR, "trajectory_exports")
+OUTPUT_DIR = os.path.join(APP_DIR, "output")  # file sinh ra khi chạy, không commit
+EXPORT_DIR = os.path.join(OUTPUT_DIR, "trajectory_exports")
 
 
 STYLESHEET = """
@@ -1203,7 +1204,7 @@ class SPG30EHostWindow(QMainWindow):
         dq = [12.0, 10.0, 5.0][self.combo_dq.currentIndex()]
         self.txt_scan.setPlainText(f"Đang quét Safe C-Space & Mây Safe Workspace 3D (Δq = {dq}°)...")
         QApplication.processEvents()
-        out_npz = os.path.join(APP_DIR, "safe_cspace.npz")
+        out_npz = os.path.join(OUTPUT_DIR, "safe_cspace.npz")
         res = self.planner.scan_cspace(step_deg=dq, save_path=out_npz)
         self.viewport.set_workspace_cloud(self.planner.safe_xyz_cloud)
         summary = (

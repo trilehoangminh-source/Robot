@@ -11,7 +11,7 @@ Ngày2026-11-30, Asia/Saigon. Root `D:\STUDY_WITH_ME\HK261\Ki_Thuat_Robot\BTL\Ro
 - `build/j1b14_forward_p05_v04_a2_j40_startup*` — TrialA.
 - `build/j1b14_1_forward_p05_v04_a15_j40*` — TrialB/J1B14.1.
 
-Hash inputs trước/sau: [build/j1b15_input_audit.json](../../build/j1b15_input_audit.json). Không regenerate/sửa dữ liệu gốc. Software PWM là giá trị controller/driver báo cáo, không đo điện áp/dòng thực.
+Hash inputs trước/sau: [build/j1b15_input_audit.json](data/j1b15_input_audit.json). Không regenerate/sửa dữ liệu gốc. Software PWM là giá trị controller/driver báo cáo, không đo điện áp/dòng thực.
 
 | Chỉ số | TrialA | TrialB |
 |---|---:|---:|
@@ -119,7 +119,7 @@ Bench probe J1B15. `--model-feedforward` chỉ hợp lệ với `--s-curve-traje
 
 Profile so sánh: |target|0.5,V0.4,profileA1.5,J40,Kp3,innerPI/KF cố định, referenceVmax0.6/accel2,PWM15%,rawbudgets800. Cả hai mode khởi đầu theta/w/I0, cùng quantized encoder/plant/update1ms. Motor model first-order, deadzone là giả định test; không fit lại hoặc thay model giữa cặp. Baseline ideal-IO có thể có signed PI PWM gần cuối, FF policy chặn opposite torque; real MDD3A deadtime được test riêng qua runtime/Busy tests, không coi ideal plant là mô tả đầy đủ driver thật.
 
-[Paired synthetic CSV](../../build/j1b15_synthetic_comparison.csv), [summary JSON](../../build/j1b15_synthetic_summary.json), [đồ thị synthetic](../../build/j1b15_synthetic_comparison.png). 28runs=7plants×2directions×2modes. Bảng dưới là positive direction; reverse paired có error signs đối xứng trong model này, không suy thành symmetry của motor thật:
+[Paired synthetic CSV](data/j1b15_synthetic_comparison.csv), [summary JSON](data/j1b15_synthetic_summary.json), [đồ thị synthetic](data/j1b15_synthetic_comparison.png). 28runs=7plants×2directions×2modes. Bảng dưới là positive direction; reverse paired có error signs đối xứng trong model này, không suy thành symmetry của motor thật:
 
 | Plant/giả định | PI abs final error(rad) | FF abs final error(rad) | FF outcome | PI/FF position RMSE(rad) |
 |---|---:|---:|---|---|
