@@ -12,9 +12,11 @@
 typedef struct {
     uint32_t rx_overflow_bytes;
     uint32_t hal_error;
+    uint32_t rx_ambiguous_events;
     bool rx_active;
     bool tx_busy;
     bool fault;
+    bool aborting;
 } bsp_uart_status_t;
 
 /* Explicit RX DMA start. No parser, CRC or protocol logic in this module.
@@ -22,6 +24,8 @@ typedef struct {
 void bsp_uart_set_notify(void (*notify)(void));
 bsp_status_t bsp_uart_start_rx(void);
 bsp_status_t bsp_uart_abort(void);
+/* IRQ glue, before HAL_DMA_IRQHandler for RX: reject coalesced HT+TC. */
+void bsp_uart_rx_dma_irq_check(void);
 /* Single task consumer. RX callbacks are the sole ring producer. */
 bsp_status_t bsp_uart_read(uint8_t *dst, uint16_t capacity, uint16_t *read_count);
 /* Single task producer; data is copied to an internal DMA-safe TX buffer. */

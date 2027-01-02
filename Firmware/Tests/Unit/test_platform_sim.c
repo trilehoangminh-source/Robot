@@ -19,10 +19,10 @@ int main(void)
     assert(HW_JOINT_IO[ROBOT_J2].pwm_channel_b == 4U);
     assert(HW_JOINT_IO[ROBOT_J3].pwm_timer == 12U);
     assert(HW_GRIPPER_CHANNEL == 3U && HW_GRIPPER_PIN == 2U);
-    assert(HW_UART_RX_DMA_STREAM == 2U && HW_UART_TX_DMA_STREAM == 7U);
+    assert(HW_UART_TX_PIN == 9U && HW_UART_RX_PIN == 10U && HW_UART_DMA_CHANNEL == 4U);
     assert(HW_FREERTOS_TASK_STACK_WORDS == 512U);
     assert(HW_CONTROL_TASK_CMSIS_PRIORITY == 40U);
-    assert(CONTROL_PERIOD_MS == 1U && COMM_UART_BAUD == HW_UART_BAUD);
+    assert(CONTROL_PERIOD_MS == 1U && COMM_UART_BAUD == 115200U);
     assert(COMM_SOF_0 == 0xAAU && COMM_SOF_1 == 0x55U);
     assert(ROBOT_ENCODER_CPR_VERIFIED == 0U);
     assert(CONTROL_PID_GAINS_VERIFIED == 0U);

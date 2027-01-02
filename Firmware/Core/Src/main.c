@@ -28,6 +28,7 @@
 #include "telemetry_task.h"
 #include "shared_data.h"
 #include "bsp_timer.h"
+#include "../../HardwareTests/J1/j1_smoke.h"
 
 /* USER CODE END Includes */
 
@@ -63,7 +64,14 @@ DMA_HandleTypeDef hdma_usart1_tx;
 osThreadId_t ControlTaskHandle;
 const osThreadAttr_t ControlTask_attributes = {
   .name = "ControlTask",
+#if J1_BENCH_ENABLED
+  /* J1B10 static call graph: 1984 B + unknown/RTOS/FPU context; bench only. */
+  .stack_size = 1024 * 4,
+#elif defined(ROBOT_3DOF_BENCH_ENABLED) && ROBOT_3DOF_BENCH_ENABLED
+  .stack_size = 1024 * 4,
+#else
   .stack_size = 512 * 4,
+#endif
   .priority = (osPriority_t) osPriorityHigh,
 };
 /* Definitions for CommTask */
@@ -101,8 +109,8 @@ static void MX_TIM3_Init(void);
 static void MX_TIM4_Init(void);
 static void MX_TIM5_Init(void);
 static void MX_TIM12_Init(void);
-static void MX_USART1_UART_Init(void);
 static void MX_TIM6_Init(void);
+static void MX_USART1_UART_Init(void);
 void StartControlTask(void *argument);
 void StartCommTask(void *argument);
 void StartRobotTask(void *argument);
@@ -134,7 +142,20 @@ int main(void)
   HAL_Init();
 
   /* USER CODE BEGIN Init */
-
+#if J1_BENCH_ENABLED || (defined(ROBOT_3DOF_BENCH_ENABLED) && ROBOT_3DOF_BENCH_ENABLED)
+  /* Bench boot marker: PB7 HIGH before clock/peripheral/RTOS setup.
+   * This proves application entry, not successful UART or motor startup. */
+  {
+    GPIO_InitTypeDef boot_marker = {0};
+    __HAL_RCC_GPIOB_CLK_ENABLE();
+    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_7, GPIO_PIN_SET);
+    boot_marker.Pin = GPIO_PIN_7;
+    boot_marker.Mode = GPIO_MODE_OUTPUT_PP;
+    boot_marker.Pull = GPIO_NOPULL;
+    boot_marker.Speed = GPIO_SPEED_FREQ_LOW;
+    HAL_GPIO_Init(GPIOB, &boot_marker);
+  }
+#endif
   /* USER CODE END Init */
 
   /* Configure the system clock */
@@ -153,8 +174,8 @@ int main(void)
   MX_TIM4_Init();
   MX_TIM5_Init();
   MX_TIM12_Init();
-  MX_USART1_UART_Init();
   MX_TIM6_Init();
+  MX_USART1_UART_Init();
   /* USER CODE BEGIN 2 */
 
   /* USER CODE END 2 */
@@ -240,7 +261,7 @@ void SystemClock_Config(void)
   RCC_OscInitStruct.PLL.PLLM = 8;
   RCC_OscInitStruct.PLL.PLLN = 336;
   RCC_OscInitStruct.PLL.PLLP = RCC_PLLP_DIV2;
-  RCC_OscInitStruct.PLL.PLLQ = 4;
+  RCC_OscInitStruct.PLL.PLLQ = 7;
   if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK)
   {
     Error_Handler();

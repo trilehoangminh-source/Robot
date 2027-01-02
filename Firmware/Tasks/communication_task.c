@@ -1,3 +1,4 @@
+#include "../HardwareTests/J1/j1_smoke.h"
 #include "communication_task.h"
 #include <string.h>
 static bool control_ready(void){shared_snapshot_t s;return shared_snapshot_read(&s)&&!s.startup_blocked;}
@@ -42,19 +43,26 @@ void communication_poll(communication_task_t *t,uint32_t now,bool busy,bool erro
   if(t->pending){shared_stop_request();t->response=nack(&t->request,NACK_BUSY);t->pending=false;(void)communication_transmit(t,&t->response);}
   if(t->stop_pending){shared_stop_request();t->stop_response=nack(&t->stop_request,NACK_BUSY);t->stop_pending=false;(void)communication_transmit(t,&t->stop_response);}
  }
- if(error||overflow){if(error)t->diagnostics.uart_errors++;if(overflow)t->diagnostics.rx_overflows++;
+ if(error||overflow||t->transport_fault_active){if(error&&!t->transport_fault_active)t->diagnostics.transport_errors++;t->transport_fault_active=true;if(overflow)t->diagnostics.rx_overflows++;
   t->parser.used=0;shared_stop_request();
   if(t->pending){t->response=nack(&t->request,NACK_STATE);t->pending=false;(void)communication_transmit(t,&t->response);}
-  if(t->io.abort()==BSP_OK){t->inflight=false;busy=false;(void)t->io.start_rx();}else return;
+  if(t->io.abort()==BSP_OK){t->inflight=false;busy=false;t->transport_fault_active=false;(void)t->io.start_rx();}else return;
  }
  /* Never remove a manager response while the bounded TX ring is full. */
  if(t->hn<COMM_TX_HIGH_CAPACITY&&shared_stop_response_take(&r)){t->stop_response=r;t->stop_pending=false;(void)communication_transmit(t,&r);}
  if(t->hn<COMM_TX_HIGH_CAPACITY&&shared_response_pop(&r)){
-  if(r.id==COMM_MSG_EVENT||r.id==COMM_MSG_FAULT){r.seq=t->event_seq++;(void)communication_transmit(t,&r);}
+  if(r.id==COMM_MSG_EVENT||r.id==COMM_MSG_FAULT
+#if J1_BENCH_ENABLED
+     ||r.id==0x92||r.id==0x93
+#endif
+#if defined(ROBOT_3DOF_BENCH_ENABLED) && ROBOT_3DOF_BENCH_ENABLED
+     ||r.id==R3D_MSG_TELEMETRY
+#endif
+    ){r.seq=t->event_seq++;(void)communication_transmit(t,&r);}
   else if(t->pending&&r.seq==t->request.seq){t->response=r;t->pending=false;(void)communication_transmit(t,&r);}
  }
  if(t->hn==0U&&t->ln<COMM_TX_LOW_CAPACITY&&shared_telemetry_pop(&r))(void)communication_transmit(t,&r);
- if(t->inflight){if(busy){if((uint32_t)(now-t->tx_started)>=COMM_ACK_TIMEOUT_MS){t->diagnostics.tx_timeouts++;if(t->io.abort()==BSP_OK){t->inflight=false;t->parser.used=0;(void)t->io.start_rx();}}return;}t->inflight=false;if(t->active.id==COMM_MSG_JOINT_STATE||t->active.id==COMM_MSG_CONTROL_DEBUG)shared_telemetry_complete();t->active_valid=false;}
+ if(t->inflight){if(t->tx_timed_out){if(t->io.abort()==BSP_OK){t->inflight=false;t->parser.used=0;(void)t->io.start_rx();}return;}if(busy){if((uint32_t)(now-t->tx_started)>=COMM_ACK_TIMEOUT_MS){if(!t->tx_timed_out){t->diagnostics.tx_timeouts++;t->tx_timed_out=true;shared_stop_request();}if(t->io.abort()==BSP_OK){t->inflight=false;t->parser.used=0;(void)t->io.start_rx();}}return;}t->inflight=false;if(t->active.id==COMM_MSG_JOINT_STATE||t->active.id==COMM_MSG_CONTROL_DEBUG)shared_telemetry_complete();t->active_valid=false;}
  if(t->active_valid&&t->hn&&(t->active.id==COMM_MSG_JOINT_STATE||t->active.id==COMM_MSG_CONTROL_DEBUG)){t->active_valid=false;shared_telemetry_transport_drop();t->diagnostics.tx_dropped++;}
  if(!t->active_valid){if(t->hn){t->active=t->high[t->ht];t->ht=(t->ht+1U)%COMM_TX_HIGH_CAPACITY;t->hn--;}
   else if(t->ln){t->active=t->low[t->lt];t->lt=(t->lt+1U)%COMM_TX_LOW_CAPACITY;t->ln--;}else return;
@@ -62,24 +70,49 @@ void communication_poll(communication_task_t *t,uint32_t now,bool busy,bool erro
   if(frame_encode(&t->active,t->wire,sizeof t->wire,&t->wire_length)!=FRAME_OK){t->diagnostics.tx_errors++;return;}t->active_valid=true;}
  if((t->active.id==COMM_MSG_JOINT_STATE||t->active.id==COMM_MSG_CONTROL_DEBUG)&&(uint32_t)(now-protocol_u32(t->active.payload))>COMM_TELEMETRY_MAX_AGE_MS){t->active_valid=false;shared_telemetry_transport_drop();t->diagnostics.tx_dropped++;return;}
  result=t->io.write(t->wire,(uint16_t)t->wire_length);
- if(result==BSP_OK){t->inflight=true;t->tx_started=now;}else if(result==BSP_BUSY)t->diagnostics.tx_busy++;else t->diagnostics.tx_errors++;
+ if(result==BSP_OK){t->inflight=true;t->tx_timed_out=false;t->tx_started=now;}else if(result==BSP_BUSY)t->diagnostics.tx_busy++;else if(result==BSP_NOT_READY)t->diagnostics.tx_not_ready++;else t->diagnostics.tx_errors++;
 }
-#ifndef TASKS_HOST_TEST
+#if !defined(TASKS_HOST_TEST) || defined(TASKS_UART_RUNTIME_TEST)
 #include "FreeRTOS.h"
 #include "task.h"
 #include "main.h"
 #include "bsp_timebase.h"
 static TaskHandle_t comm_handle;
-static void uart_notify(void){BaseType_t wake=pdFALSE;if(comm_handle&&xTaskGetSchedulerState()==taskSCHEDULER_RUNNING){vTaskNotifyGiveFromISR(comm_handle,&wake);portYIELD_FROM_ISR(wake);}}
-void communication_task_run(void *argument){static communication_task_t state;static uint8_t chunk[64];uint32_t overflow=0;const communication_io_t io={bsp_uart_write,bsp_uart_abort,bsp_uart_start_rx};(void)argument;
- if(NVIC_GetPriority(USART1_IRQn)<configLIBRARY_MAX_SYSCALL_INTERRUPT_PRIORITY||NVIC_GetPriority(DMA2_Stream2_IRQn)<configLIBRARY_MAX_SYSCALL_INTERRUPT_PRIORITY||NVIC_GetPriority(DMA2_Stream7_IRQn)<configLIBRARY_MAX_SYSCALL_INTERRUPT_PRIORITY){vTaskSuspend(NULL);}
- (void)communication_initialize(&state,&io);comm_handle=xTaskGetCurrentTaskHandle();bsp_uart_set_notify(uart_notify);
- for(;;){bsp_uart_status_t status;unsigned budget=COMM_RX_BUDGET;uint16_t n;bsp_uart_get_status(&status);
-  if(!status.rx_active&&!status.fault)(void)bsp_uart_start_rx();
-  communication_poll(&state,bsp_timebase_now_ms(),status.tx_busy,status.fault,status.rx_overflow_bytes!=overflow);bsp_uart_get_status(&status);overflow=status.rx_overflow_bytes;
-  while(budget){if(bsp_uart_read(chunk,sizeof chunk,&n)!=BSP_OK||!n)break;(void)communication_feed(&state,chunk,n,bsp_timebase_now_ms());budget-=n;}
-  /* Finite wait also expires parser and TX watchdog without incoming IRQs. */
-  (void)ulTaskNotifyTake(pdTRUE,pdMS_TO_TICKS(1));
- }
+static uint32_t last_overflow;
+static void uart_notify(void)
+{
+ BaseType_t wake=pdFALSE;
+ /* HAL abort completion can arrive in task context or before scheduler. */
+ if(!comm_handle||xTaskGetSchedulerState()!=taskSCHEDULER_RUNNING)return;
+ if(__get_IPSR()!=0U){vTaskNotifyGiveFromISR(comm_handle,&wake);portYIELD_FROM_ISR(wake);}
+ else (void)xTaskNotifyGive(comm_handle);
+}
+bool communication_uart_initialize(communication_task_t *state)
+{
+ const communication_io_t io={bsp_uart_write,bsp_uart_abort,bsp_uart_start_rx};
+ if(NVIC_GetPriority(USART1_IRQn)<configLIBRARY_MAX_SYSCALL_INTERRUPT_PRIORITY ||
+    NVIC_GetPriority(DMA2_Stream2_IRQn)<configLIBRARY_MAX_SYSCALL_INTERRUPT_PRIORITY ||
+    NVIC_GetPriority(DMA2_Stream7_IRQn)<configLIBRARY_MAX_SYSCALL_INTERRUPT_PRIORITY)return false;
+ if(!communication_initialize(state,&io))return false;
+ comm_handle=xTaskGetCurrentTaskHandle();last_overflow=0;
+ bsp_uart_set_notify(uart_notify);
+ return true;
+}
+void communication_uart_step(communication_task_t *state)
+{
+ uint8_t chunk[64];bsp_uart_status_t status;unsigned budget=COMM_RX_BUDGET;uint16_t n;
+ bsp_uart_get_status(&status);
+ if(!status.rx_active&&!status.fault&&!state->transport_fault_active&&
+    !(state->inflight&&state->tx_timed_out))(void)bsp_uart_start_rx();
+ communication_poll(state,bsp_timebase_now_ms(),status.tx_busy,status.fault,status.rx_overflow_bytes!=last_overflow);
+ last_overflow=status.rx_overflow_bytes;
+ while(budget){if(bsp_uart_read(chunk,sizeof chunk,&n)!=BSP_OK||!n)break;
+  (void)communication_feed(state,chunk,n,bsp_timebase_now_ms());budget-=n;}
+}
+void communication_task_run(void *argument)
+{
+ static communication_task_t state;(void)argument;
+ if(!communication_uart_initialize(&state)){vTaskSuspend(NULL);return;}
+ for(;;){communication_uart_step(&state);(void)ulTaskNotifyTake(pdTRUE,pdMS_TO_TICKS(1));}
 }
 #endif

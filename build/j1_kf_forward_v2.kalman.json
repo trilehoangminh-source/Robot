@@ -1,0 +1,80 @@
+{
+  "hardware_accuracy_validated": false,
+  "reference_warning": "Encoder windows share the same encoder; nominal K/tau are not independent truth.",
+  "session_complete": true,
+  "nominal_K": 6.741397,
+  "nominal_tau_s": 0.07293653,
+  "online": {
+    "samples": 1187,
+    "period_ms": 20,
+    "missing_snapshot_intervals": 0,
+    "missed_control_ticks": 0,
+    "estimator_invalid_count": 0,
+    "max_estimator_cycles": 9234,
+    "max_estimator_us_at_168MHz": 54.964285714285715
+  },
+  "trace": {
+    "trace_valid": true,
+    "samples": 1000,
+    "actual_1ms_intervals": true,
+    "index_errors": 0,
+    "missing_intervals": 0,
+    "metadata": {
+      "complete": true,
+      "received": 1000,
+      "phase": "verified",
+      "error": null,
+      "total_timeout_s": 60.0,
+      "progress_timeout_s": 2.0,
+      "samples": 1000,
+      "capacity": 1000,
+      "truncated": 1,
+      "window": 1,
+      "missed_ticks": 0,
+      "invalid_count": 0,
+      "max_estimator_cycles": 8975,
+      "sa": 0.10000000149011612,
+      "r": 5.935387648037249e-08,
+      "requested_index": 999,
+      "verified_rows": 1000,
+      "verification": "Frame CRC and SEQ, payload size, indices and saved CSV row count",
+      "elapsed_s": 20.03100000000086
+    },
+    "invalid_samples": 0,
+    "initializing_samples": 150,
+    "steady": {
+      "raw_1ms": null,
+      "kalman": null,
+      "window10ms": null,
+      "window20ms": null
+    },
+    "rmse_vs_10ms_same_encoder": 0.022459559131827612,
+    "delay_vs_10ms_window_s": 4.163336342344337e-17,
+    "delay_caveat": "Positive means Kalman lags window reference; window itself has averaging delay; +/-50 ms search."
+  },
+  "steady_online": {
+    "kalman": {
+      "n": 25,
+      "mean": 1.0238335752487182,
+      "std": 0.012312823156158512,
+      "peak_to_peak": 0.04539787769317627
+    },
+    "raw_telemetry_intervals": {
+      "n": 25,
+      "mean": 1.0245516404185384,
+      "std": 0.01894656283444838,
+      "peak_to_peak": 0.04219734927588714
+    }
+  },
+  "position_residual_rad": {
+    "n": 1179,
+    "mean": 2.2287044889017925e-06,
+    "std": 6.187572989945072e-05,
+    "peak_to_peak": 0.0010167129803448915
+  },
+  "rmse_omega_vs_20ms_same_encoder": 0.005277505029740399,
+  "stop_transient": {
+    "threshold_rad_s": 0.05119167876243591,
+    "time_below_threshold_s": 0.1200000000000001
+  }
+}

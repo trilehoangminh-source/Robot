@@ -1,0 +1,12 @@
+{
+  "complete": true,
+  "aborted": false,
+  "pwm": 0.15,
+  "step_ms": 2000,
+  "cpr": 7445,
+  "encoder_sign": -1,
+  "kalman": true,
+  "kalman_sa": 0.1,
+  "kalman_r": 5.93538762e-08,
+  "kalman_trace": true
+}

@@ -1,0 +1,32 @@
+{
+  "complete": true,
+  "outcome": "completed",
+  "phase": "trace",
+  "error": null,
+  "motor_complete": true,
+  "trace_requested": true,
+  "trace_complete": true,
+  "aborted": false,
+  "cleanup_error": null,
+  "cpr": 7445,
+  "encoder_sign": -1,
+  "kalman": true,
+  "kalman_sa": 0.1,
+  "kalman_r": 5.93538762e-08,
+  "mode": "velocity",
+  "controller": {
+    "target_omega": 0.6000000238418579,
+    "kp": 0.18031999468803406,
+    "ki": 2.4722900390625,
+    "accel_limit": 2.0,
+    "pwm_limit": 0.15000000596046448,
+    "hold_ms": 2000,
+    "travel_limit": 25000,
+    "position_limit": 25000,
+    "trace_window": 1
+  },
+  "host_pair_drops": 0,
+  "control_period_s": 0.001,
+  "telemetry_period_ms": 20,
+  "serial_closed": true
+}

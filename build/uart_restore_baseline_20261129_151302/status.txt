@@ -1,0 +1,50 @@
+ M .gitignore
+ M Firmware/Communication/command.c
+ M Firmware/Core/Inc/stm32f4xx_hal_conf.h
+ M Firmware/Core/Inc/stm32f4xx_it.h
+ M Firmware/Core/Src/main.c
+ M Firmware/Core/Src/stm32f4xx_hal_msp.c
+ M Firmware/Core/Src/stm32f4xx_it.c
+ D Firmware/Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pcd.h
+ D Firmware/Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pcd_ex.h
+ D Firmware/Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_ll_usb.h
+ D Firmware/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pcd.c
+ D Firmware/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pcd_ex.c
+ D Firmware/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_ll_usb.c
+ M Firmware/Firmware.ioc
+ M Firmware/MDK-ARM/Firmware.uvprojx
+ D Firmware/Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc/usbd_cdc.h
+ D Firmware/Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c
+ D Firmware/Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_core.h
+ D Firmware/Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_ctlreq.h
+ D Firmware/Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_def.h
+ D Firmware/Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_ioreq.h
+ D Firmware/Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_core.c
+ D Firmware/Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c
+ D Firmware/Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ioreq.c
+ D Firmware/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/port.c
+ D Firmware/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h
+ M Firmware/Tasks/communication_task.c
+ M Firmware/Tasks/control_task.c
+ M Firmware/Tools/check_usb_project.py
+ D Firmware/USB_DEVICE/App/usb_device.c
+ D Firmware/USB_DEVICE/App/usb_device.h
+ D Firmware/USB_DEVICE/App/usbd_cdc_if.c
+ D Firmware/USB_DEVICE/App/usbd_cdc_if.h
+ D Firmware/USB_DEVICE/App/usbd_desc.c
+ D Firmware/USB_DEVICE/App/usbd_desc.h
+ D Firmware/USB_DEVICE/Target/usbd_conf.c
+ D Firmware/USB_DEVICE/Target/usbd_conf.h
+?? Firmware/Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h
+?? Firmware/Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_ll_usart.h
+?? Firmware/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_uart.c
+?? Firmware/HardwareTests/
+?? Firmware/MDK-ARM/J1_Bench.uvprojx
+?? Firmware/Tests/HostTools/j1_smoke.py
+?? Firmware/Tests/HostTools/test_j1_host.py
+?? Firmware/Tests/Integration/j1_stub/
+?? Firmware/Tests/Integration/test_j1_runtime.c
+?? Firmware/Tests/Unit/run_j1_tests.cmd
+?? Firmware/Tests/Unit/test_j1_smoke.c
+?? Firmware/Tools/check_j1_project.py
+?? Readme/Experiments/J1_HARDWARE_SMOKE_8_6.md
